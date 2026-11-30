@@ -4,13 +4,13 @@
 // Both run on main_character_Obj and take no arguments.
 function startDashState(){
 
-	dash_queued_double = false;
+	dash_queued_double = false;   // forget any queued second dash
 	// runs ONCE when the dash button (space) is pressed
-	state = PlayerState.DASH;
+	state = PlayerState.DASH;   // dashing now
 
-	image_blend = dash_tint;
+	image_blend = dash_tint;   // tinted while dashing
 
-	dash_dir = facing;
+	dash_dir = facing;   // dash the way he's facing
 
 	// dash_dir is an angle, so snap it to 0 right, 1 up, 2 left, 3 down to pick the dash sprite
 	sprite_index = dash_spr[round(dash_dir / 90) mod 4];
@@ -27,10 +27,12 @@ function startDashState(){
 
 
 }
+// runs EVERY step while dashing: moves him, leaves afterimages, then ends the dash (or waits for the second one)
 function dashStateMC(){
 
+	// a dash press during this dash is saved, so the second dash of a double dash starts by itself
 	if(keyboard_check_pressed(global.dash_button)){
-	dash_queued_double=true;
+	dash_queued_double=true;   // queue the second dash
 	}
 	// don't move while paused (pausing shouldn't happen mid-fight, but just in case)
 	if (global.gameIsPaused) return;
@@ -43,10 +45,10 @@ function dashStateMC(){
 
 	// move a slice of the dash
 	var _dash_spd = dash_length / dash_time;
-	var _dx = lengthdir_x(_dash_spd, dash_dir);
-	var _dy = lengthdir_y(_dash_spd, dash_dir);
+	var _dx = lengthdir_x(_dash_spd, dash_dir);   // this step's move (x)
+	var _dy = lengthdir_y(_dash_spd, dash_dir);   // (y)
 
-	move_and_collide(_dx, _dy, wall_obj);
+	move_and_collide(_dx, _dy, wall_obj);   // move, stopping at walls
 
 	// play the dash animation through over the dash, first frame to last (the shadows copy these frames)
 	image_index = floor(_elapsed * (image_number - 1) / max(1, dash_time - 1));
@@ -64,14 +66,14 @@ function dashStateMC(){
 		var _f = _due - _elapsed;
 
 		// place it that far between where he was and where he is now
-		var _gx = lerp(_prev_x, x, _f);
-		var _gy = lerp(_prev_y, y, _f);
+		var _gx = lerp(_prev_x, x, _f);   // spread the afterimages evenly along this step's movement (x)
+		var _gy = lerp(_prev_y, y, _f);   // (y)
 
-		var _g = instance_create_depth(_gx, _gy, depth + 1, dash_afterimage_obj);
-		_g.sprite_index = sprite_index;
-		_g.image_index  = image_index;
-		_g.image_xscale = image_xscale;
-		_g.image_yscale = image_yscale;
+		var _g = instance_create_depth(_gx, _gy, depth + 1, dash_afterimage_obj);   // an afterimage there, just behind him
+		_g.sprite_index = sprite_index;   // same sprite
+		_g.image_index  = image_index;   // same frame
+		_g.image_xscale = image_xscale;   // same size and flip
+		_g.image_yscale = image_yscale;   // (height)
 
 		// opacity: spread evenly from first to last
 		var _alpha = lerp(dash_ghost_alpha_first, dash_ghost_alpha_last, _i / max(1, dash_ghost_count - 1));
@@ -87,25 +89,25 @@ function dashStateMC(){
 		// wait until the last one is out, then fade one by one: each shadow waits stagger steps longer than the one before
 		_g.hold = (_last_step - _elapsed) + dash_ghost_hold + _i * dash_ghost_stagger;
 
-		dash_ghosts_made += 1;
+		dash_ghosts_made += 1;   // count it
 	}
 
 	// count the dash down, and finish when time runs out
 	dash_timer -= 1;
 
 	//adds a second dash that needs to be down consecutively.
-	if(!dash_double_unlock || dash_double_wait_time <=0){
+	if(!dash_double_unlock || dash_double_wait_time <=0){   // no double dash (not unlocked, or its window ran out):
 
-		if (dash_timer <= 0) {
-			dash_cooldown = dash_cooldown_t;
-			image_blend = c_white;
-			state = PlayerState.NORMAL;
+		if (dash_timer <= 0) {   // the dash has finished:
+			dash_cooldown = dash_cooldown_t;   // start the dash cooldown
+			image_blend = c_white;   // untinted
+			state = PlayerState.NORMAL;   // back to walking around
 		}
 
 	}
-	else if (dash_timer <= 0 && dash_double_unlock){
-		dash_double_counter +=1;
-		double_dash_wait_state();
+	else if (dash_timer <= 0 && dash_double_unlock){   // double dash unlocked and this dash just ended:
+		dash_double_counter +=1;   // one dash done
+		double_dash_wait_state();   // wait for (or start) the second dash
 		return;
 	}
 
@@ -113,36 +115,36 @@ function dashStateMC(){
 //This entire function is just to allow the user to dash twice once it has been unlocked.
 function double_dash_wait_state(){
 
-	var _wants_dash_double = dash_queued_double || keyboard_check_pressed(global.dash_button);
-	if(dash_unlock && _wants_dash_double && can_move && can_dash && dash_cooldown <=0 &&dash_double_counter == 1 && !global.gameIsPaused){
-		audio_play_sound(snd_dash, 15, false);
-		startDashState();
+	var _wants_dash_double = dash_queued_double || keyboard_check_pressed(global.dash_button);   // a dash was queued during the first dash, or is pressed now
+	if(dash_unlock && _wants_dash_double && can_move && can_dash && dash_cooldown <=0 &&dash_double_counter == 1 && !global.gameIsPaused){   // allowed to dash, and only after the first dash
+		audio_play_sound(snd_dash, 15, false);   // the dash sound
+		startDashState();   // the second dash
 		return;
 	}
 	else {
 
 
-	state = PlayerState.NORMAL;
-	image_blend = c_white;
+	state = PlayerState.NORMAL;   // no second dash yet: back to walking around
+	image_blend = c_white;   // untinted
 
 
-	if(dash_double_wait_time >0){
-		if(dash_double_counter >1 || dash_double_wait_time <= 0){
-			if (dash_timer <= 0) {
-			dash_double_counter = 0;
-			dash_cooldown = dash_cooldown_t;
-			image_blend = c_white;
-			state = PlayerState.NORMAL;
+	if(dash_double_wait_time >0){   // still inside the double-dash window
+		if(dash_double_counter >1 || dash_double_wait_time <= 0){   // both dashes used (or the window ran out)
+			if (dash_timer <= 0) {   // and the dash has finished:
+			dash_double_counter = 0;   // reset the dash count
+			dash_cooldown = dash_cooldown_t;   // start the dash cooldown
+			image_blend = c_white;   // untinted
+			state = PlayerState.NORMAL;   // back to walking around
 			}
 		}
 
 	}
 	else{
-			if (dash_timer <= 0) {
-			dash_double_counter = 0;
-			dash_cooldown = dash_cooldown_t;
-			image_blend = c_white;
-			state = PlayerState.NORMAL;
+			if (dash_timer <= 0) {   // window over and the dash has finished:
+			dash_double_counter = 0;   // reset the dash count
+			dash_cooldown = dash_cooldown_t;   // start the dash cooldown
+			image_blend = c_white;   // untinted
+			state = PlayerState.NORMAL;   // back to walking around
 		}
 	}
 	}

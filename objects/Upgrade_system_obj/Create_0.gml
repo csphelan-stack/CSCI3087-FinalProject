@@ -3,9 +3,9 @@
 //to the upgrades that have been unlocked or allowed.
 //only build the upgrade list the first time, so picks (upgrades_possible) aren't reset every time the cards open
 
-audio_play_sound(snd_cards_open, 15, false);
-if (!variable_global_exists("Character_Upgrades")) {
-	Upgrade_system_data();
+audio_play_sound(snd_cards_open, 15, false);   // the card-dealing sound
+if (!variable_global_exists("Character_Upgrades")) {   // the card list hasn't been made yet this run
+	Upgrade_system_data();   // make it (Upgrade_system_data)
 }
 
 // count how many times the cards have been dealt (1 = first deal, 2 = second...)
@@ -16,26 +16,26 @@ if (!variable_global_exists("upgrade_deals")) {
 global.upgrade_deals += 1;
 
 
-special_round =3;
+special_round =3;   // the deal number that's the specials round
 
 
 
 card_gap = 18;   //space between two cards (same spacing as before)
-card_start_y =150;
+card_start_y =150;   // the y of the row of cards
 
-multiple_size = 4;
-card_height = 35 * multiple_size;
-card_width = 23 *multiple_size;
+multiple_size = 4;   // the cards are drawn 4 times their pixel size
+card_height = 35 * multiple_size;   // card height: 35 px x 4
+card_width = 23 *multiple_size;   // card width: 23 px x 4
 
-card_border_sep = 0;
+card_border_sep = 0;   // (not used at the moment)
 
-card_text_x = 100;
-card_text_y= card_start_y - 100;
-text_sep = 15;
-card_text = "    'Pick A Card Any Card' ";
-card_text_2 = "All Upgrades are Final";
+card_text_x = 100;   // the title's x
+card_text_y= card_start_y - 100;   // the title's y: 100 px above the cards
+text_sep = 15;   // (only used by a switched-off line in Draw GUI)
+card_text = "    'Pick A Card Any Card' ";   // the title text
+card_text_2 = "All Upgrades are Final";   // (not drawn at the moment)
 
-text_colour = c_maroon;
+text_colour = c_maroon;   // the title's colour
 
 
 //shuffling the cards after getting it from the upgradeCheckPossibleFunction
@@ -50,7 +50,7 @@ special_available = upgradeCheckSpecials();
 shuffled_upgrades_special = [];
 shuffled_upgrades_special = array_shuffle(special_available);
 
-special_card_number = 3;
+special_card_number = 3;   // how many specials are dealt in the specials round
 
 
 card_number = irandom_range(3,5);   //whole number of cards
@@ -63,9 +63,9 @@ picks_left = min(picks_per_event, special_card_number);   //can't take more card
 cards_left = special_card_number;  
 }
 else{
-picks_per_event = 3;
+picks_per_event = 3;   // normal deals: take 3 cards
 picks_left = min(picks_per_event, card_number);   //can't take more cards than were dealt
-cards_left = card_number;  
+cards_left = card_number;   // cards still on the table
 }
                        //cards still on the table
 
@@ -81,16 +81,16 @@ big_mult = 6;
 big_w = 23 * big_mult;
 big_h = 35 * big_mult;
 big_x = floor((display_get_gui_width() - big_w) / 2);
-big_y = 24;
+big_y = 24;   // the big card's top
 
 //Yes / No under the big card
 btn_scale = 2;
 prompt_y  = big_y + big_h + 12;
 btn_y     = prompt_y + 36;
 yes_x     = display_get_gui_width() / 2 - 80;
-no_x      = display_get_gui_width() / 2 + 40;
-yes_hover = false;
-no_hover  = false;
+no_x      = display_get_gui_width() / 2 + 40;   // the No button's x
+yes_hover = false;   // is the mouse on Yes?
+no_hover  = false;   // is the mouse on No?
 
 
 // centre the row on the screen: how wide all the cards + the gaps between them are together
@@ -104,9 +104,9 @@ if(global.upgrade_deals == special_round){
 	var _c = instance_create_depth(0, 0, depth - 1, upgrade_card_obj);
 	_c.upg    = shuffled_upgrades_special[i];
 	_c.card_x = _row_x + i * (card_width + card_gap);   // each card is one card + one gap further right
-	_c.card_y = card_start_y;
-	_c.card_w = card_width;
-	_c.card_h = card_height;
+	_c.card_y = card_start_y;   // on the row
+	_c.card_w = card_width;   // normal card size (width)
+	_c.card_h = card_height;   // (height)
 
 	//remember its spot in the row so "No" can put it back
 	_c.home_x = _c.card_x;
@@ -123,9 +123,9 @@ for (var i = 0; i < card_number; i++) {
 	var _c = instance_create_depth(0, 0, depth - 1, upgrade_card_obj);
 	_c.upg    = shuffled_upgrades[i];
 	_c.card_x = _row_x + i * (card_width + card_gap);   // each card is one card + one gap further right
-	_c.card_y = card_start_y;
-	_c.card_w = card_width;
-	_c.card_h = card_height;
+	_c.card_y = card_start_y;   // on the row
+	_c.card_w = card_width;   // normal card size (width)
+	_c.card_h = card_height;   // (height)
 
 	//remember its spot in the row so "No" can put it back
 	_c.home_x = _c.card_x;
@@ -151,7 +151,7 @@ regroup_row = function(_skip) {
 	var _row_w = _n * card_width + (_n - 1) * card_gap;
 	var _row_x = floor((display_get_gui_width() - _row_w) / 2);
 
-	for (var i = 0; i < _n; i++) {
-		_cards[i].home_x = _row_x + i * (card_width + card_gap);
+	for (var i = 0; i < _n; i++) {   // each card that's left
+		_cards[i].home_x = _row_x + i * (card_width + card_gap);   // its new spot in the row
 	}
 }

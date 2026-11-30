@@ -5,22 +5,22 @@
 // (runs as the player); takes nothing in.
 function house_of_cards(){
 
-var number_of_enemies_effected =7;
+var number_of_enemies_effected =7;   // at most 7 enemies are struck
 
 
 
-	if(kill_counter_current >= kill_number_HOC && cooldown_HOC<=0){
+	if(kill_counter_current >= kill_number_HOC && cooldown_HOC<=0){   // enough kills, and not cooling down
 
 		// 1. Create a data structure to store the results (do this in the Create Event to avoid memory leaks)
 		var _list = ds_list_create();
 
-		var _radius = 300;
-		var _target_object = Enemy_base_obj;
+		var _radius = 300;   // how far away enemies can be struck
+		var _target_object = Enemy_base_obj;   // any kind of enemy
 
 		// 2. Check the circle and store matching instance IDs in _list
 		var _num = collision_circle_list(x, y, _radius, _target_object, false, true, _list, false);
 
-		var _object = instance_create_depth(x,y,-100,house_of_cards_obj);
+		var _object = instance_create_depth(x,y,-100,house_of_cards_obj);   // the strike object that does the lightning, damage and stun
 
 		// 3. Pick the targets: up to 7 enemies that are still ALIVE.
 		// An enemy in ENEMY_STATE.DEAD is only playing its death animation and is about to be destroyed,
@@ -35,17 +35,17 @@ var number_of_enemies_effected =7;
 		}
 		// how many we actually got (could be fewer than 7, or 0)
 		_object.number_of_targets_HOC = array_length(_object.targets);
-					
-		
 
-		    
-		
+
+
+
+
 
 
 
 		// 4. Clean up the DS list immediately after use
 		ds_list_destroy(_list);
-		kill_counter_current=0;
+		kill_counter_current=0;   // the kill streak starts again
 	}
 
 }

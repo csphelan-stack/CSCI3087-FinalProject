@@ -59,10 +59,10 @@ if (block_flash > 0) {
 // ---- 4. blinks white when the guard meter is about to run out (exhausted = long cooldown) ----
 if (state == PlayerState.PARRY && parry_exhaust_timer <= parry_blink_time) {
     var _blink_rate = (parry_exhaust_timer < parry_blink_time / 2) ? 3 : 6;   // blinks faster near the end
-    if ((parry_exhaust_timer div _blink_rate) mod 2 == 0) {
-        gpu_set_fog(true, c_white, 0, 0);
-        draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, 0, c_white, 0.75);
-        gpu_set_fog(false, c_white, 0, 0);
+    if ((parry_exhaust_timer div _blink_rate) mod 2 == 0) {   // flashes on and off
+        gpu_set_fog(true, c_white, 0, 0);   // fog makes him draw as solid white
+        draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, 0, c_white, 0.75);   // draw him again on top, 75% visible
+        gpu_set_fog(false, c_white, 0, 0);   // fog off
     }
 }
 
@@ -75,18 +75,18 @@ if (state == PlayerState.STUNNED && (stun_timer div 4) mod 2 == 0) {
 
 // ---- 6. guard meter above his head: shows while guarding or refilling ----
 if (state == PlayerState.PARRY || parry_exhaust_timer < parry_exhaust_time) {
-    var _w = 24;
-    var _bx = x - _w / 2;
-    var _by = bbox_top - 6;
-    var _pct = parry_exhaust_timer / parry_exhaust_time;
-    var _col = parry_fx_colour;
+    var _w = 24;   // the guard meter's width in pixels
+    var _bx = x - _w / 2;   // centred over him (left edge)
+    var _by = bbox_top - 6;   // just above his head
+    var _pct = parry_exhaust_timer / parry_exhaust_time;   // how full the guard meter is, 0 to 1
+    var _col = parry_fx_colour;   // normally the parry colour
     if (parry_exhaust_timer <= parry_blink_time) _col = c_red;      // nearly empty
     if (parry_cooldown > parry_recover_time) _col = c_dkgray;       // on the long cooldown: can't parry yet
-    draw_set_colour(c_black);
-    draw_rectangle(_bx - 1, _by - 1, _bx + _w, _by + 2, false);
-    draw_set_colour(_col);
-    if (_pct > 0) draw_rectangle(_bx, _by, _bx + (_w - 1) * _pct, _by + 1, false);
-    draw_set_colour(c_white);
+    draw_set_colour(c_black);   // black background bar
+    draw_rectangle(_bx - 1, _by - 1, _bx + _w, _by + 2, false);   // (a 1 px border round the meter)
+    draw_set_colour(_col);   // the meter's colour
+    if (_pct > 0) draw_rectangle(_bx, _by, _bx + (_w - 1) * _pct, _by + 1, false);   // the filled part, as wide as the meter is full
+    draw_set_colour(c_white);   // put the colour back
 }
 
 // ---- 7. Butterfly Effect: "x12" stored-hit counters on the enemies, and the butterflies in the air ----

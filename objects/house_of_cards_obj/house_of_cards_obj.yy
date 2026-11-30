@@ -12,8 +12,8 @@
   "name":"house_of_cards_obj",
   "overriddenProperties":[],
   "parent":{
-    "name":"Sword_arts",
-    "path":"folders/Main_character/Sword_arts.yy",
+    "name":"objs",
+    "path":"folders/Main_character/Sword_arts/objs.yy",
   },
   "parentObjectId":null,
   "persistent":false,

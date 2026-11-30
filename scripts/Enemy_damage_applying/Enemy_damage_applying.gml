@@ -12,10 +12,10 @@ function Enemy_damage_applying(_damage,_attacker){
 	// (once the tsunami's going he keeps going - he still gets hurt, but it doesn't stop it)
 	if(state == PlayerState.SPECIAL && special_equipped == SpecialState.TSUNAMI && !tsunami_charged){
 		audio_stop_sound(snd_charge);   // the charge-up sound loops, so stop it too
-		state = PlayerState.NORMAL;
-		tsunami_charged = false;
-		image_speed = 1;
-		special_cooldown = tsunami_interrupt_cd;
+		state = PlayerState.NORMAL;   // the charge stops
+		tsunami_charged = false;   // not charged
+		image_speed = 1;   // animation at normal speed again
+		special_cooldown = tsunami_interrupt_cd;   // a short cooldown
 	}
 
 	// ---- hit during the Dance of Dragons wind-up: the dance is cancelled (and the hit lands below) ----
@@ -27,7 +27,7 @@ function Enemy_damage_applying(_damage,_attacker){
 		global.enemy_time_scale = 1;   // the slow motion stops too
 	}
 
-	if(state == PlayerState.PARRY){
+	if(state == PlayerState.PARRY){   // he's guarding:
 
 		// ---- right as the guard went up: perfect parry, no damage, auto counter ----
 		if(parry_perfect_timer > 0 && perfect_p_unlocked){
@@ -50,10 +50,10 @@ function Enemy_damage_applying(_damage,_attacker){
 	// prevent player HP from going below zero and crashing
 	hp = max(hp, 0);
 	audio_stop_sound(snd_charge);
-	audio_stop_sound(snd_spin);
-	audio_play_sound(snd_hurt, 30, false);
+	audio_stop_sound(snd_spin);   // stop the tsunami's whirl sound
+	audio_play_sound(snd_hurt, 30, false);   // the hurt sound
 
-	invuln = invuln_time;
+	invuln = invuln_time;   // a short time where he can't be hit again
 	startHurtFlinch();   // plays the hurt animation if he was just walking around (see playerHurtDeath)
 
 	// knocked back, away from whoever hit him
@@ -63,5 +63,5 @@ function Enemy_damage_applying(_damage,_attacker){
 		push_y = lengthdir_y(hit_knockback, _kb_dir);
 	}
 
-	return true;
+	return true;   // the hit landed
 }

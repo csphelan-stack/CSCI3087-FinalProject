@@ -1,6 +1,10 @@
+
+//Just draw the actual knife sprite
 draw_self();
 
-if (health_steal_line_timer > 0 && instance_exists(main_character_Obj)) {
+
+
+if (health_steal_line_timer > 0 && instance_exists(main_character_Obj)) {   // only while the drain is flying
 
 	// start: where the knife stuck in the enemy
 	var _sx = x;
@@ -28,5 +32,5 @@ if (health_steal_line_timer > 0 && instance_exists(main_character_Obj)) {
 	// animation keeps playing while it flies
 	var _frame = floor((drain_fly_time - health_steal_line_timer) * 0.5) mod sprite_get_number(red_aura_spr);
 
-	draw_sprite_ext(red_aura_spr, _frame, _dx, _dy, 1, 1, _ang, c_white, _alpha);
+	draw_sprite_ext(red_aura_spr, _frame, _dx, _dy, 1, 1, _ang, c_white, _alpha);   // the drain sprite: at its spot, pointing back at the enemy, fading near the end
 }

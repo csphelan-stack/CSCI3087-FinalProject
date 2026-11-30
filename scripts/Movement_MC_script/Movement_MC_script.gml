@@ -3,25 +3,29 @@
 // No arguments.
 function applyMovement(){
 
-        if(dash_double_counter == 1 && !global.gameIsPaused){
-            double_dash_wait_state();
-            if (state != PlayerState.NORMAL) return;
+        // the short wait after the first dash of a double dash: the second dash may start here
+        if(dash_double_counter == 1 && !global.gameIsPaused){   // waiting for the second dash
+            double_dash_wait_state();   // starts it if dash is pressed (dashStateMC)
+            if (state != PlayerState.NORMAL) return;   // it started: stop here this step
         }
 
+       // attack pressed (and allowed, and not cooling down): start a swing
        if (keyboard_check_pressed(global.attack_button) && can_attack && attack_cooldown <= 0 && !global.gameIsPaused) {
-       audio_play_sound(snd_sword, 20, false);
-       startAttackPlayer();
-        return;
+       audio_play_sound(snd_sword, 20, false);   // the sword sound
+       startAttackPlayer();   // start the swing (attackState)
+        return;   // nothing else this step
     }
 
+    // dash pressed (dash unlocked, allowed, off cooldown): start a dash
     if(dash_unlock && keyboard_check_pressed(global.dash_button) && can_move && can_dash && dash_cooldown <=0 && !global.gameIsPaused){
-        audio_play_sound(snd_dash, 15, false);
-        startDashState();
+        audio_play_sound(snd_dash, 15, false);   // the dash sound
+        startDashState();   // start the dash (dashStateMC)
         return;
     }
 
+        // parry pressed (allowed, off cooldown): raise the guard
         if(keyboard_check_pressed(global.parry_button) && can_move && can_parry && parry_cooldown <=0 && !global.gameIsPaused){
-        startParryState();
+        startParryState();   // start the parry (parryState)
         return;
     }
 
@@ -32,9 +36,10 @@ function applyMovement(){
     }
 
 
+// paused: stop him moving and freeze his animation
 if(global.gameIsPaused){
-    movespd = 0;
-    can_move = false;
+    movespd = 0;   // no speed
+    can_move = false;   // can't move
     // clear the last movement so x += kb_x below can't keep sliding him while paused
     kb_x = 0;
     kb_y = 0;
@@ -49,15 +54,16 @@ if (butterflyOn()) movespd *= butterfly_move_mult;   // Butterfly Effect: runs f
 
 
 
+// read the movement keys and pick his sprite (note: this runs whenever the game isn't paused, even if can_move is false)
 if (can_move || !global.gameIsPaused) {
 
-    _hor = keyboard_check(global.right_button) - keyboard_check(global.left_button);
-    _ver = keyboard_check(global.down_button)  - keyboard_check(global.up_button);
+    _hor = keyboard_check(global.right_button) - keyboard_check(global.left_button);   // -1 left, 1 right, 0 neither
+    _ver = keyboard_check(global.down_button)  - keyboard_check(global.up_button);   // -1 up, 1 down, 0 neither
 
 
-    moving = (_hor != 0) || (_ver != 0);
+    moving = (_hor != 0) || (_ver != 0);   // true if any movement key is held
 
-    if (moving) {
+    if (moving) {   // a movement key is held
         // update facing only while moving so the player keeps their last direction when idle
         facing = point_direction(0, 0, _hor, _ver);
     }
@@ -76,16 +82,16 @@ if (can_move || !global.gameIsPaused) {
         sprite_index = walk_spr[dir4];
     } else if (moving) {
 
-        image_speed = 1.2;
+        image_speed = 1.2;   // running animation speed
         if (butterflyOn()) image_speed *= butterfly_move_mult;   // Butterfly Effect: legs keep up with the faster run
         // run_spr / walk_spr / idle_spr are set in Create
         sprite_index = run_spr[dir4];
     } else {
 
 
-        image_speed = 0.5;
+        image_speed = 0.5;   // the idle animation plays slowly
 
-        if(switch_weapon_to_vpk){
+        if(switch_weapon_to_vpk){   // holding the throwing knives
         //idle sprite for vampire knives
         sprite_index = idle_vtk_spr[dir4];
         }
@@ -96,13 +102,14 @@ if (can_move || !global.gameIsPaused) {
     }
 
     // apply movement (runs every step, so it drops to 0 when no keys are held)
-    kb_x = _hor * movespd;
-    kb_y = _ver * movespd;
+    kb_x = _hor * movespd;   // speed sideways from the keys
+    kb_y = _ver * movespd;   // speed up / down
 
-    var len = point_distance(0, 0, kb_x, kb_y);
+    // diagonal movement would be faster, so cap the total speed at movespd
+    var len = point_distance(0, 0, kb_x, kb_y);   // the total speed
     if (len > movespd) {
-        kb_x = kb_x / len * movespd;
-        kb_y = kb_y / len * movespd;
+        kb_x = kb_x / len * movespd;   // scale both parts down to movespd
+        kb_y = kb_y / len * movespd;   // (y)
     }
 }
 
@@ -122,9 +129,9 @@ if (place_meeting(x, y + kb_y, wall_obj)) {
     while (!place_meeting(x, y + sign(kb_y), wall_obj)) {
         y += sign(kb_y);
     }
-    kb_y = 0;
+    kb_y = 0;   // then stop moving up / down
 }
-y += kb_y;
+y += kb_y;   // move up / down
 
 
 

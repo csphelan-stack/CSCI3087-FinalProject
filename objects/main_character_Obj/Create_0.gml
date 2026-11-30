@@ -11,12 +11,12 @@ event_go_upgrade = false;
 //optional
 enum PlayerState {
 	NORMAL,
-	ATTACK,
-	DASH,
-	PARRY,
-	STUNNED,
+	ATTACK,   // swinging the sword
+	DASH,   // dashing
+	PARRY,   // guard up
+	STUNNED,   // guard broken: can't move or act for a moment
 	SPECIAL,   //using whichever special is equipped (special_equipped, see SpecialState below)
-	DEAD,
+	DEAD,   // playing the death animation
 }
 
 //which special attack he has. each one gets its own case in startSpecial() and specialStateMC()
@@ -32,8 +32,8 @@ enum SpecialState {
 state = PlayerState.NORMAL;
 
 
-sprite_index = adventurer_idle_forward_spr;
-image_speed =1;
+sprite_index = adventurer_idle_forward_spr;   // starts standing, facing the camera
+image_speed =1;   // animations play at their normal speed
 //how big he is drawn on screen (1 = normal size)
 char_scale = 1;
 image_xscale = char_scale;
@@ -49,10 +49,10 @@ mask_index = adventurer_mask_spr;
 //if we combo we can swing the second time faster.
 combo_attack_speed = 1.7;
 combo_timer_period_full = 50;
-combo_timer_period = 0;
-normal_attack_speed = 1.2;
-foundational_swordplay_unlocked = false;
-swung_dir = true;
+combo_timer_period = 0;   // steps left to press attack again for the second combo swing
+normal_attack_speed = 1.2;   // how fast a normal swing animation plays (1 = the sprite's own speed)
+foundational_swordplay_unlocked = false;   // set by the Foundational Swordplay card: unlocks the 2-hit combo
+swung_dir = true;   // true = the next swing is the combo's first swing, false = its second (see startAttackPlayer)
 //this helps us queeue the next attack so it isnt so hard to hit the combo
 combo_queued=false;
 dash_queued = false;
@@ -61,23 +61,24 @@ dash_queued = false;
 idle_spr   = [adventurer_idle_right_spr,   adventurer_idle_backward_spr,
 			  adventurer_idle_left_spr,    adventurer_idle_forward_spr];
 
-run_spr    = [adventurer_run_right_spr,    adventurer_run_backward_spr,
-			  adventurer_run_left_spr,     adventurer_run_forward_spr];
+run_spr    = [adventurer_run_right_spr,    adventurer_run_backward_spr,   // running sprites, one per direction: 0 right, 1 backward (up), 2 left, 3 forward (down)
+			  adventurer_run_left_spr,     adventurer_run_forward_spr];   // (left, forward)
 walk_spr   = [adventurer_walk_right_spr,   adventurer_walk_backward_spr,     //used inside (see characterInside_script)
-			  adventurer_walk_left_spr,    adventurer_walk_forward_spr];
-attack_spr = [adventurer_attack_right_spr, adventurer_attack_backward_spr,
-			  adventurer_attack_left_spr,  adventurer_attack_forward_spr];
-attack_spr_other =[adventurer_attack2_right_spr, adventurer_attack2_backward_spr,
-			  adventurer_attack2_left_spr,  adventurer_attack2_forward_spr];
-dash_spr   = [adventurer_dash_right_spr,   adventurer_dash_backward_spr,
-			  adventurer_dash_left_spr,    adventurer_dash_forward_spr];
-hurt_spr   = [adventurer_hurt_right_spr,   adventurer_hurt_backward_spr,
-			  adventurer_hurt_left_spr,    adventurer_hurt_forward_spr];
-death_spr  = [adventurer_death_right_spr,  adventurer_death_backward_spr,
-			  adventurer_death_left_spr,   adventurer_death_forward_spr];
+			  adventurer_walk_left_spr,    adventurer_walk_forward_spr];   // (left, forward)
+attack_spr = [adventurer_attack_right_spr,adventurer_attack_backward_spr, adventurer_attack_backward_spr,adventurer_attack_backward_spr,   // first combo swing. 8 entries, 45 degrees apart starting at right: the diagonals reuse the up / down swings
+			  adventurer_attack_left_spr,adventurer_attack_forward_spr,  adventurer_attack_forward_spr,adventurer_attack_forward_spr];   // (left, then the three downward directions)
+attack_spr_other =[adventurer_attack2_right_spr,adventurer_attack2_backward_spr, adventurer_attack2_backward_spr,adventurer_attack2_backward_spr,   // second combo swing, in the same 8-direction order
+			  adventurer_attack2_left_spr,adventurer_attack2_forward_spr,  adventurer_attack2_forward_spr,adventurer_attack2_forward_spr];   // (left, then the three downward directions)
+dash_spr   = [adventurer_dash_right_spr,   adventurer_dash_backward_spr,   // dash sprites, 4 directions
+			  adventurer_dash_left_spr,    adventurer_dash_forward_spr];   // (left, forward)
+hurt_spr   = [adventurer_hurt_right_spr,   adventurer_hurt_backward_spr,   // hurt flinch sprites, 4 directions
+			  adventurer_hurt_left_spr,    adventurer_hurt_forward_spr];   // (left, forward)
+death_spr  = [adventurer_death_right_spr,  adventurer_death_backward_spr,   // death animation sprites, 4 directions
+			  adventurer_death_left_spr,   adventurer_death_forward_spr];   // (left, forward)
 
 
-//there's no block animation, so he holds his idle pose while guarding / charging the special
+//guard sprites, one per direction (right, backward, left, forward): parry_block_spr loops while he guards,
+//parry_raise_spr is the guard going up (also the Bladed Tsunami's wind-up)
 parry_block_spr = [parry_block_right_spr,   parry_block_backward_spr,
 			  parry_block_left_spr,    parry_block_forward_spr];
 parry_raise_spr = [parry_block_right_spr,   parry_block_backward_spr,
@@ -89,9 +90,9 @@ _ver =0;
 
 //speed variables
 kb_x = 0;
-kb_y=0;
+kb_y=0;   // (the up/down part of his movement each step)
 
-moving = false;
+moving = false;   // true while a movement key is held (Movement_MC_script sets it)
 
 //how fast he goes
 fixedmovespd =3;
@@ -105,17 +106,17 @@ can_attack = true;
 //can he dash / parry / use the special? (characterInside_script turns these off, characterOutside_script back on)
 dash_unlock = false;
 can_dash = true;
-can_parry = true;
-can_special = true;
-dash_queued_double = false;
+can_parry = true;   // false indoors: no parrying in the safe room
+can_special = true;   // same for the special
+dash_queued_double = false;   // a dash press saved during the first dash, so the second dash starts by itself
 
 //variable that tracks which way the character is facing
 //USE TO ASSIGN SPRITES IN CORRECT DIRECTIONS
 facing = 270; // start facing down (toward the camera)
-sword_damage = 4;
+sword_damage = 4;   // base sword damage, used to work out Flash Flood's damage (sa3_damage)
 
-total_hp = 50;
-hp = total_hp;
+total_hp = 50;   // his maximum health
+hp = total_hp;   // starts at full health
 
 //knockback to hit enemies away
 //(the value lives in scripts/player_attack_config with the rest of the sword stats, so change it there)
@@ -123,10 +124,10 @@ knockback = global.player_attack.knockback;
 
 //healthbar
 healthbar_width = 100;
-healthbar_height = 12;
+healthbar_height = 12;   // the health bar's height in GUI pixels
 
-healthbar_x = display_get_gui_width() / 2;
-healthbar_y = display_get_gui_height() - 82;
+healthbar_x = display_get_gui_width() / 2;   // centred across the screen
+healthbar_y = display_get_gui_height() - 82;   // 82 px up from the bottom of the screen
 //
 
 // attack, dash and parry keys are global.attack_button / dash_button / parry_button now
@@ -138,6 +139,11 @@ global.kill_counter = 0;
 //used to track 5 kills then reset.
 kill_counter_current = 0;
 
+
+//time it take to turn on a sword art from another one. to encouarage not switching during battle.
+choose_timer_sa_o= 60 * 2;
+choose_timer_sa = 0;
+
 //////////
 /////////			ATTACK ARTS CREATE EVENTS
 /////////
@@ -145,11 +151,16 @@ kill_counter_current = 0;
 //most of the variabkes are in the house of cards controller obj
 house_of_cards_unlock = false;
 cooldown_HOC = 0;
-kill_number_HOC = 5;
-gui_x_sa1 = 600;
-sa1_stun = 60 * 1.5;
-stun_min = false;
-space_between_cards_sa1 = sprite_get_width(card_deco_building_spr) + 4;
+kill_number_HOC = 5;   // kills needed before House of Cards strikes
+gui_x_sa1 = 600;   // x of the House of Cards cards on the HUD
+sa1_stun = 60 * 1.5;   // how long House of Cards stuns enemies (1.5 seconds)
+stun_min = false;   // true while a House of Cards stun is being given, so the STUN state uses sa1_stun instead of the normal stun
+space_between_cards_sa1 = sprite_get_width(card_deco_building_spr) + 4;   // gap between the HUD cards: one card width + 4 px
+
+//This is the button for switchging it on and what tells us whether or not it is currently the sword art selected.
+sa1_on_btn = ord("1");
+hoc_on = false;
+hoc_wait_till_on = false;
 
 
 
@@ -157,28 +168,28 @@ space_between_cards_sa1 = sprite_get_width(card_deco_building_spr) + 4;
 // short lastig throwing knives that do very little damage but heal the player from the enemies wounds.
 health_steal_knives_unlocked = false;
 global.weapon_change_btn = vk_shift;
-switch_weapon_to_vpk=false;
-damage_vtk = 1;
-life_steal = 1;
-lifetime_vtk = 12;
-speed_vtk = 8;
-amount_of_knives =5;
+switch_weapon_to_vpk=false;   // true while the throwing knives are the active weapon
+damage_vtk = 1;   // damage each knife does
+life_steal = 1;   // health each knife hit gives back
+lifetime_vtk = 12;   // steps a knife lasts after it stops
+speed_vtk = 8;   // how fast the knives fly
+amount_of_knives =5;   // knives thrown per throw, in a fan
 //this is how long between throws
 knife_throw_cooldown_total=20;
 knife_throw_cooldown = 0;
 //roughly 5 throws could prolly make this actually track the number of throws but im lazy.
 knife_throws_before_switching_back_o = 7;
 knife_throws_before_switching_back = knife_throws_before_switching_back_o;
-original_space_between =(-1*sprite_get_width(vtk_spr) +25);
-space_between_knives = 8;
-throwing_knfe_cooldown_total = 60 *7;
-throwing_knfe_cooldown=0;
-opp_swing_dir_vtk = 0;
-vtk_recoil = 5;
-attack_vtk_hit_frame = 2;
-attack_vtk_hit_spawned = false;
-sae2_timer_to_weapon_o = 20;
-sae2_timer_to_weapon = -1;
+original_space_between =(-1*sprite_get_width(vtk_spr) +25);   // degrees between the knives in the fan
+space_between_knives = 8;   // gap between the knife icons on the HUD
+throwing_knfe_cooldown_total = 60 *7;   // the cooldown after the knives run out (7 seconds)
+throwing_knfe_cooldown=0;   // counts down to 0
+opp_swing_dir_vtk = 0;   // the throw's direction, used for the recoil push
+vtk_recoil = 5;   // how far a throw pushes him back
+attack_vtk_hit_frame = 2;   // the throw animation's frame that releases the knives
+attack_vtk_hit_spawned = false;   // true once this throw's knives have been made
+sae2_timer_to_weapon_o = 20;   // steps between pressing Shift and the knives actually switching on (so it isn't instant)
+sae2_timer_to_weapon = -1;   // -1 = not switching
 
 // just modified the old sprites and made them w/o a sword technnically his sword shouldnt dissapear durinh this
 //but i dont care to fix
@@ -187,36 +198,47 @@ sword_art_2_sprites = [adventurer_attack_throwing_right_spr,adventurer_attack_th
 idle_vtk_spr   = [adventurer_idle_right_1_spr,   adventurer_idle_backward_1_spr,
 			  adventurer_idle_left_1_spr,    adventurer_idle_forward_1_spr
 			 ];
+			 
+			 
+//sa2 btn on and var			 
+sa2_on_btn = ord("2"); 
+vtk_on = false;
+vtk_wait_till_on = false;
+
 //GUI VARIABLES FOR SWORD ART 2
 gui_x_vtk = 590;
 gui_y_vtk = 395;
-text_y_add = 20;
-text_x_add_shift = -15;
-sprite_vtk = vtk_spr;
-
+text_y_add = 20;   // how far below the HUD icons the text goes
+text_x_add_shift = -15;   // nudges the HUD text left
+sprite_vtk = vtk_spr;   // (not used anywhere at the moment)
 
 //SWORD ART 3 VARIABLES
 knockback_sa3 =10;
 swept_away_time = 40;
-switch_weapon_to_sa3 = false;
-flood_formation_unlock = false;
-swept_away_speed = 1;
-attack_sa3_hit_spawned = false;
-flood_formation_finished = false;
+switch_weapon_to_sa3 = false;   // true while Flash Flood is armed
+flood_formation_unlock = false;   // set by the Flash Flood card
+swept_away_speed = 1;   // (not used anywhere at the moment)
+attack_sa3_hit_spawned = false;   // true once this swing's waves have been made
+flood_formation_finished = false;   // circle_push_obj sets this when its circle has finished growing
+
+//sword art 3 on btn and variable.
+sa3_on_btn = ord("3");
+flood_formation_on = false;
+sa3_wait_till_on = false;
 
 
-sa3_frame_spawn = 5;
+sa3_frame_spawn = 5;   // the Flash Flood swing's frame that releases the waves
 
-sa3_cooldown_time_o = 60*4;
-sa3_cooldown_time = 0;
+sa3_cooldown_time_o = 60*4;   // cooldown after Flash Flood (4 seconds)
+sa3_cooldown_time = 0;   // counts down to 0
 
 //less damage then current max
 sa3_damage = sword_damage*.25;
-sa3_stun_time = 60;
+sa3_stun_time = 60;   // stun handed to each wave (the push state's stun uses the enemy's own time)
 
-sword_art_3_sprites = [sa3_attack_backwards_1_spr,sa3_attack_forwards_spr];
-sae3_timer_to_weapon_o = 30;
-sae3_timer_to_weapon = -1;
+sword_art_3_sprites = [sa3_attack_backwards_1_spr,sa3_attack_forwards_spr];   // Flash Flood swing sprites: [facing up, facing down]
+sae3_timer_to_weapon_o = 30;   // steps between pressing Shift and Flash Flood arming
+sae3_timer_to_weapon = -1;   // -1 = not switching
 //SWORD ART 3 GUI
 gui_x_sa3_images = 590;
 sa3_gui_x = 600;
@@ -229,8 +251,8 @@ attack_hit_frame = 1;        //which frame of the swing makes the hitbox (0 = fi
 //(measured off frame 1, the slash, of each attack sprite at char_scale 1 - attackState multiplies it by char_scale)
 //the hitbox's far edge gets lined up with this point
 //order matches dir4:   [right,  up,  left,  down]
-attack_peak_x =         [  40,    0,   -40,    0 ];
-attack_peak_y =         [ -14,  -40,   -14,   13 ];
+attack_peak_x =         [  40,    0,0,0,   -40,    0,  0, 0];
+attack_peak_y =         [ -14,  -40,   -14,   13,-14,  -40,   -14,   13 ];
 attack_hit_spawned = false;  //has this swing already made its hitbox?
 
 
@@ -280,7 +302,7 @@ butterfly_screen_alpha = 0;       //they fade in when the window starts and out 
 butterfly_trail_timer = 0;        //lets a little butterfly loose behind him every few steps during the window
 butterfly_phase       = "";       //"" (normal or the window), "rewind" or "choose"
 butterfly_rec         = [];       //the recording: snapshots of where he and every enemy were
-butterfly_rec_timer   = 0;
+butterfly_rec_timer   = 0;   // counts down to the next snapshot
 butterfly_rewind_t    = 0;        //steps into the rewind
 butterfly_choose_t    = 0;        //steps into the choice
 butterfly_choices     = [];       //the enemies he can send butterflies to (every living enemy in the room)
@@ -305,7 +327,7 @@ dance_dash_speed     = 9;         //how fast he dashes between them (pixels per 
 dance_leg_time_max   = 45;        //skips an enemy he can't reach in this many steps (a wall in the way)
 dance_hit_radius     = 56;        //reach of each strike, round the enemy (much bigger than the sword's)
 dance_damage_mult    = 1.5;       //each strike does player_damage times this
-dance_knockback      = 5;
+dance_knockback      = 5;   // how far each strike knocks enemies
 dance_orbit_radius   = 28;        //how far from the enemy he circles while striking
 dance_orbit_time     = 24;        //steps he spends circling each enemy (a late press still counts during this)
 dance_orbit_turn     = 200;       //degrees he goes round each enemy
@@ -359,15 +381,15 @@ dance_hitstop        = 0;         //frames left of a PERFECT's freeze
 dance_sparks         = [];        //sparks flying out of the strikes
 dance_fx_age         = 0;         //counts up, turns the ticks round the QTE ring
 dance_grade_text     = "";        //"PERFECT!" / "GOOD" / "MISS" floating above the enemy
-dance_grade_timer    = 0;
-dance_grade_x        = 0;
-dance_grade_y        = 0;
+dance_grade_timer    = 0;   // steps the grade text stays up
+dance_grade_x        = 0;   // where it shows (x)
+dance_grade_y        = 0;   // (y)
 dance_cx             = 0;         //the middle of the circle he's going round
-dance_cy             = 0;
-dance_orbit_start    = 0;
+dance_cy             = 0;   // (y)
+dance_orbit_start    = 0;   // the angle he started circling from
 dance_orbit_dir      = 1;         //1 or -1: which way round he circles
-dance_angle          = 0;
-dance_ghost_timer    = 0;
+dance_angle          = 0;   // his current angle round the enemy
+dance_ghost_timer    = 0;   // counts down to the next afterimage
 dance_trail          = [];        //the trail: his recent positions, newest first
 dance_trail_hits     = [];        //enemies the trail has already hurt this dance
 
@@ -408,10 +430,10 @@ dragon_flames        = [];        //the flames in the air (structs, see dragonFl
 tsunami_charge_time  = 60;       //steps to fully charge (60 = 1 second)
 tsunami_charge_timer = 0;
 tsunami_charged      = false;
-tsunami_dir4         = 3;
+tsunami_dir4         = 3;   // which of the 4 directions he faced when it started
 tsunami_time         = 300;      //how long the tsunami lasts (300 = 5 seconds)
-tsunami_timer        = 0;
-tsunami_angle        = 0;
+tsunami_timer        = 0;   // counts down while it runs
+tsunami_angle        = 0;   // the angle he's whirling at
 tsunami_turn_rate    = 24;       //degrees he turns each step (bigger = faster whirl)
 tsunami_frame        = 2;        //which frame of the attack sprites he holds while whirling (the sword out)
 //moving during the tsunami: fast but hard to control (normal walk is 3)
@@ -421,12 +443,12 @@ tsunami_accel        = 0.35;     //how hard the movement keys push him (lower = 
 tsunami_drag         = 0.95;     //how much speed he keeps each step (closer to 1 = slides more)
 tsunami_wobble       = 0.2;      //how hard the current shoves him off course each step
 tsunami_vx           = 0;        //his speed during the tsunami
-tsunami_vy           = 0;
+tsunami_vy           = 0;   // (up/down part)
 tsunami_wobble_dir   = 0;        //which way the current is shoving him (wanders round on its own)
 tsunami_radius       = 48;       //reach of each wave (room pixels from his middle)
 tsunami_damage       = 5;        //damage to each enemy in reach, every wave
 tsunami_tick_time    = 12;       //steps between waves (12 = 5 waves a second)
-tsunami_tick_timer   = 0;
+tsunami_tick_timer   = 0;   // counts down to the next wave
 tsunami_knockback    = 6;        //how hard each wave throws enemies out
 //the undertow: between waves, enemies get dragged back in toward him
 tsunami_pull_radius  = 120;      //how far out the undertow reaches (bigger than the waves, so thrown enemies come back)
@@ -436,10 +458,10 @@ tsunami_pull_swirl   = 30;       //degrees the pull is turned sideways, so they 
 tsunami_drops        = [];       //the water droplets (structs, see tsunamiDropsStep)
 tsunami_drop_max     = 160;      //most droplets at once
 tsunami_ghost_gap    = 3;        //steps between the coloured afterimages
-tsunami_ghost_timer  = 0;
+tsunami_ghost_timer  = 0;   // counts down to the next afterimage
 tsunami_cooldown_t   = 60*15;    //the HEAVY cooldown after the tsunami (15 seconds)
 tsunami_interrupt_cd = 60*8;     //shorter cooldown if you get hit while charging
-special_cooldown     = 0;
+special_cooldown     = 0;   // counts down after a special; 0 = ready
 
 
 
@@ -453,7 +475,7 @@ attack_recoil = 5;      //push back when one of his swings lands on an enemy
 hit_knockback = 6;      //push back when an enemy hits him
 
 attack_cooldown_time = 10; //60 = 1 sec wait
-attack_cooldown = 0;
+attack_cooldown = 0;   // counts down after a swing; he can't swing again until it's 0
 
 //cooldown
 dash_cooldown_t = 60;
@@ -484,9 +506,9 @@ dmg_crit_time = 45;    //how long "Crit!" stays on screen after a counter hit
 
 //if parry is successful
 parry_success = false;
-parry_was_hit = false;
+parry_was_hit = false;   // (not used anywhere at the moment)
 
-perfect_p_unlocked = false;
+perfect_p_unlocked = false;   // set by the Perfect Parry card: hits right as the guard goes up are parried perfectly
 
 //---parry: block + perfect parry (see the top of parryState for how it all fits together)---
 //perfect parry: a hit this many steps after pressing parry is parried perfectly (no damage + auto counter)
@@ -535,10 +557,10 @@ dash_double_w_time_set = 42;
 
 dash_length = 80;  //total pixels one dash travels
 
-dash_timer = 0;
+dash_timer = 0;   // counts the steps of the current dash
 dash_time = 12;   //steps each dash lasts (both dashes of a double dash use this, so they're always the same length)
 
-dash_dir = 0;
+dash_dir = 0;   // the current dash's direction
 
 //---dash afterimages---
 dash_ghost_count       = 3;     //how many shadows each dash leaves
@@ -598,15 +620,15 @@ sword_saturation   = 0.5;    //how strong the sword colours are (1 = full colour
 //shader inputs: look them up once here, use them in Draw
 u_uvs       = shader_get_uniform(parryShader, "u_uvs");
 u_sweep     = shader_get_uniform(parryShader, "u_sweep");
-u_band      = shader_get_uniform(parryShader, "u_band");
-u_trail_len = shader_get_uniform(parryShader, "u_trail_len");
-u_trail     = shader_get_uniform(parryShader, "u_trail");
-u_colours   = shader_get_uniform(parryShader, "u_colours");
-u_hue       = shader_get_uniform(parryShader, "u_hue");
-u_pal0      = shader_get_uniform(parryShader, "u_pal0");
-u_pal1      = shader_get_uniform(parryShader, "u_pal1");
-u_pal2      = shader_get_uniform(parryShader, "u_pal2");
-u_saturation = shader_get_uniform(parryShader, "u_saturation");
+u_band      = shader_get_uniform(parryShader, "u_band");   // how tall the colour band is
+u_trail_len = shader_get_uniform(parryShader, "u_trail_len");   // how long its trail is
+u_trail     = shader_get_uniform(parryShader, "u_trail");   // the trail's colour
+u_colours   = shader_get_uniform(parryShader, "u_colours");   // how many colours are in the band
+u_hue       = shader_get_uniform(parryShader, "u_hue");   // which colour to start on
+u_pal0      = shader_get_uniform(parryShader, "u_pal0");   // palette colour 1
+u_pal1      = shader_get_uniform(parryShader, "u_pal1");   // palette colour 2
+u_pal2      = shader_get_uniform(parryShader, "u_pal2");   // palette colour 3
+u_saturation = shader_get_uniform(parryShader, "u_saturation");   // how strong the colours are
 
 // universal cooldowns
 dash_cd_max    = dash_cooldown_t;   dash_cd_prev    = 0;

@@ -2,8 +2,8 @@
 draw_set_font(global.font_medieval);
 
 
-var _squash = abs(cos(flip * pi));
-var _w = card_w * _squash;
+var _squash = abs(cos(flip * pi));   // 1 when flat, 0 when edge-on halfway through the flip
+var _w = card_w * _squash;   // so its drawn width shrinks and grows as it turns
 
 // squash from the middle so it turns in place
 var _cx = card_x + card_w / 2;
@@ -12,12 +12,12 @@ var _cx = card_x + card_w / 2;
 var _spr = upg.spriteB;
 var _img = upg.indexB;
 if (flip >= 0.5) {
-	_spr = upg.spriteF;
-	_img = upg.indexF;
+	_spr = upg.spriteF;   // the front picture
+	_img = upg.indexF;   // which frame of it
 }
 
-if (!burning) {
-	draw_sprite_stretched_ext(_spr, _img, _cx - _w / 2, card_y, _w, card_h, c_white, card_alpha);
+if (!burning) {   // not burning:
+	draw_sprite_stretched_ext(_spr, _img, _cx - _w / 2, card_y, _w, card_h, c_white, card_alpha);   // the card, squashed by the flip, centred on its middle
 }
 else {
 	//burn from the bottom up, one pixel column at a time
@@ -25,7 +25,7 @@ else {
 	var _rows = sprite_get_height(_spr);   //35
 	var _s = card_w / _cols;               //screen pixels per card pixel
 
-	for (var c = 0; c < _cols; c++) {
+	for (var c = 0; c < _cols; c++) {   // one pixel column at a time
 		//how much of this column is left
 		var _left = clamp(1 - burn + burn_offset[c], 0, 1);
 		var _h = floor(_rows * _left);
@@ -47,7 +47,7 @@ else {
 if (flip >= 1 && hovered) {
 	draw_set_font(global.font_medieval);
 
-	var _text   = upg.name + "\n\n" + upg.desc;
+	var _text   = upg.name + "\n\n" + upg.desc;   // its name, a blank line, then its description
 	var _text_w = display_get_gui_width() * 0.5;   // how wide a line can get before it wraps (half the screen)
 
 	// every card's description goes in the same spot: centred on the screen, just under the row of cards
@@ -55,7 +55,7 @@ if (flip >= 1 && hovered) {
 	var _text_x = display_get_gui_width() / 2;
 	var _text_y = card_y + card_h + 20;
 
-	draw_menu_text(_text_x, _text_y, _text, c_aqua, 1, fa_center, _text_w);
+	draw_menu_text(_text_x, _text_y, _text, c_aqua, 1, fa_center, _text_w);   // drawn in aqua, centred, wrapped to half the screen
 	//draw_text_ext(_text_x, card_y + card_h + 8, _text, 14, _text_w);
 }
 

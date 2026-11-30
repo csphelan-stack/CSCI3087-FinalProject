@@ -1,14 +1,14 @@
 //This is where we draw the 3-5 options and show them on screen
 
-draw_set_font(global.font_medieval);
+draw_set_font(global.font_medieval);   // the medieval font for the text
 
 //darken everything behind the cards (the cards draw after this, so they stay on top)
 if (bg_alpha > 0.01) {
 	draw_set_alpha(bg_alpha);
 	draw_set_colour(c_black);
 	draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
-	draw_set_alpha(1);
-	draw_set_colour(c_white);
+	draw_set_alpha(1);   // put the alpha back
+	draw_set_colour(c_white);   // and the colour
 }
 
 //title only while picking (the big card covers that spot)

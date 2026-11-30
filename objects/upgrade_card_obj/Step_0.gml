@@ -9,16 +9,16 @@ if (!variable_instance_exists(id, "was_over")) {
 var _mx = device_mouse_x_to_gui(0);
 var _my = device_mouse_y_to_gui(0);
 var _over = point_in_rectangle(_mx, _my, card_x, card_y, card_x + card_w, card_y + card_h);
-if (_over && !was_over) {
-	audio_play_sound(snd_card_hover, 8, false);
+if (_over && !was_over) {   // the mouse just moved onto the card
+	audio_play_sound(snd_card_hover, 8, false);   // the hover click sound
 }
-was_over = _over;
+was_over = _over;   // remember for next step
 
 
 
 
-if (global.gameIsPaused) exit;
-if (!instance_exists(Upgrade_system_obj)) exit;
+if (global.gameIsPaused) exit;   // paused: do nothing
+if (!instance_exists(Upgrade_system_obj)) exit;   // no dealer: do nothing
 
 //only the "choose" part of the event lets you hover and click cards
 if (Upgrade_system_obj.phase != "choose") {
@@ -26,17 +26,18 @@ if (Upgrade_system_obj.phase != "choose") {
 	exit;
 }
 
-var _mx = device_mouse_x_to_gui(0);
-var _my = device_mouse_y_to_gui(0);
+// is the mouse over the card?
+var _mx = device_mouse_x_to_gui(0);   // mouse x on the GUI
+var _my = device_mouse_y_to_gui(0);   // (y)
 
-hovered = point_in_rectangle(_mx,_my,card_x,card_y,card_x+card_w,card_y+card_h);
+hovered = point_in_rectangle(_mx,_my,card_x,card_y,card_x+card_w,card_y+card_h);   // true while the mouse is on the card
 
-if(hovered){
-revealed = true;
+if(hovered){   // hovered once:
+revealed = true;   // it turns face up and stays that way
 }
 
-if(revealed && flip <1){
-	flip = min(1,flip+flip_spd);
+if(revealed && flip <1){   // turning over:
+	flip = min(1,flip+flip_spd);   // flip a bit more each step, up to fully face up (1)
 }
 
 //Make a confirm upgrade yes or no
