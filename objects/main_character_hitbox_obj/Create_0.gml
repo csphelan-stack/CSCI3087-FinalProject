@@ -1,14 +1,16 @@
-damage = global.player_attack.damage;
+// main_character_hitbox_obj: the sword's hitbox, made by attackStatePlayer on the swing's hit frame.
+// it lasts a few steps, hits each enemy it touches once, then destroys itself
+damage = global.player_attack.damage;   // default damage (attackStatePlayer replaces it with player_damage or counter_damage)
 
-knockback = main_character_Obj.knockback;
+knockback = main_character_Obj.knockback;   // how hard it knocks enemies (the player's knockback)
 
 
 
-life = 8;
+life = 8;   // steps before it disappears
 
-image_alpha = 0.4;
+image_alpha = 0.4;   // drawn faintly
 
-owner = noone;
+owner = noone;   // the player who made it (attackStatePlayer sets it)
 
 //was this swing a counter from a parry? (shows "Crit!" above the enemy)
 is_crit = false;

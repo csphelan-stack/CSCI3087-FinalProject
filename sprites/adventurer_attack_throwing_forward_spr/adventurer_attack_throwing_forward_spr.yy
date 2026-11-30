@@ -29,8 +29,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"group1",
-    "path":"folders/Sprites/Adventurer/group1.yy",
+    "name":"self_made_sprs",
+    "path":"folders/Sprites/Adventurer/self_made_sprs.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

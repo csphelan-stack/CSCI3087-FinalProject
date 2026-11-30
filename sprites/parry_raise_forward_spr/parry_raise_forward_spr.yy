@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Main_character",
-    "path":"folders/Main_character.yy",
+    "name":"self_made_sprs",
+    "path":"folders/Sprites/Adventurer/self_made_sprs.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -56,8 +56,8 @@
   },
   "origin":9,
   "parent":{
-    "name":"Sword_arts",
-    "path":"folders/Main_character/Sword_arts.yy",
+    "name":"sprite_sa",
+    "path":"folders/Main_character/Sword_arts/sprite_sa.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

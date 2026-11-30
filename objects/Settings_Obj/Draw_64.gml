@@ -6,11 +6,11 @@ if(global.gameIsPaused){
 	draw_set_alpha(0.3);
 	draw_set_colour(c_blue);
 	draw_rectangle(
-		0,
-		0,
-		display_get_gui_width(),
-		display_get_gui_height(),
-		true
+		0,   // left
+		0,   // top
+		display_get_gui_width(),   // right: the whole GUI width
+		display_get_gui_height(),   // bottom: the whole GUI height
+		true   // true = outline only, so this draws a thin blue border rather than a tint
 	);
 
 // If the pause_surface exits then draw it onto the screen

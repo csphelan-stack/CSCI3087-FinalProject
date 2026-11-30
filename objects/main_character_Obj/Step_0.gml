@@ -3,9 +3,8 @@ if (hp <= 0 && state != PlayerState.DEAD){
 	startDeath();
 }
 
-if(house_of_cards_unlock){
-	house_of_cards();
-}
+
+
 
 
 
@@ -22,12 +21,13 @@ if(global.waves_complete){
 }
 
 
-if(knife_throw_cooldown >0){
+// count every cooldown and timer down by 1 each step (each one stops at 0)
+if(knife_throw_cooldown >0){   // time until the next knife throw
 knife_throw_cooldown--;
 }
 
-if(cooldown_HOC >0){
-cooldown_HOC-=1;
+if(cooldown_HOC >0){   // House of Cards cooldown
+cooldown_HOC-=1;   // one step less
 }
 
 // hurt flinch counts down (attacking, dashing etc. cut it short)
@@ -38,71 +38,67 @@ if (hurt_timer > 0) {
 	}
 }
 
-if(combo_timer_period >0){
-	combo_timer_period-=1;
+if(combo_timer_period >0){   // the window to press attack again for the second combo swing
+	combo_timer_period-=1;   // one step less
 }
-if(combo_timer_period <=0){
-	swung_dir = true;
+if(combo_timer_period <=0){   // the window ran out:
+	swung_dir = true;   // so the next swing starts the combo from its first swing
 }
-if(sa3_cooldown_time >0){
-	sa3_cooldown_time--;
-}
-
-if(attack_cooldown >0){
-attack_cooldown-=1;
-}
-if(	dash_double_wait_time>0){
-	dash_double_wait_time-=1;
-}
-if(dash_cooldown>0){
-dash_cooldown-=1;
+if(sa3_cooldown_time >0){   // Flash Flood cooldown
+	sa3_cooldown_time--;   // one step less
 }
 
-if(throwing_knfe_cooldown>0){
-	throwing_knfe_cooldown-=1;
+if(attack_cooldown >0){   // delay before he can swing again
+attack_cooldown-=1;   // one step less
+}
+if(	dash_double_wait_time>0){   // the window for the second dash of a double dash
+	dash_double_wait_time-=1;   // one step less
+}
+if(dash_cooldown>0){   // dash cooldown
+dash_cooldown-=1;   // one step less
 }
 
-if(sae3_timer_to_weapon >=0){
+if(throwing_knfe_cooldown>0){   // Vampire Knives cooldown (after they run out)
+	throwing_knfe_cooldown-=1;   // one step less
+}
+
+// the short delays between pressing Shift and the weapon actually switching (-1 = not switching)
+if(sae3_timer_to_weapon >=0){   // Flash Flood's switch delay
 	sae3_timer_to_weapon--;	
 }
-if(sae2_timer_to_weapon >=0){
+if(sae2_timer_to_weapon >=0){   // the knives' switch delay
 	sae2_timer_to_weapon--;	
 }
 
 
-if(sae2_timer_to_weapon<=0 && sae2_timer_to_weapon !=-1){
-	switch_weapon_to_vpk =!switch_weapon_to_vpk;
-	sae2_timer_to_weapon = -1; 
+// a switch delay just finished: flip that weapon on or off, then mark it as not switching
+if(sae2_timer_to_weapon<=0 && sae2_timer_to_weapon !=-1){   // the knives' delay is done
+	switch_weapon_to_vpk =!switch_weapon_to_vpk;   // throwing knives on / off
+	sae2_timer_to_weapon = -1;   // not switching any more
 }
 
-if(sae3_timer_to_weapon<=0 && sae3_timer_to_weapon !=-1){
-	switch_weapon_to_sa3 =!switch_weapon_to_sa3;
-	sae3_timer_to_weapon = -1;
+if(sae3_timer_to_weapon<=0 && sae3_timer_to_weapon !=-1){   // Flash Flood's delay is done
+	switch_weapon_to_sa3 =!switch_weapon_to_sa3;   // Flash Flood armed / not armed
+	sae3_timer_to_weapon = -1;   // not switching any more
 }
 
 
-if(health_steal_knives_unlocked){
-	//NEED TO ADD EITHER A COOLDOWN OR A KILL COUNT BEFORE ACTIVATION
-	if(keyboard_check_pressed(global.weapon_change_btn) && throwing_knfe_cooldown<=0){
-		sae2_timer_to_weapon = 	sae2_timer_to_weapon_o;
-	}
-}
-else if(flood_formation_unlock){
-		if(keyboard_check_pressed(global.weapon_change_btn) && sa3_cooldown_time <=0 && state != PlayerState.ATTACK){
-			sae3_timer_to_weapon = 	sae3_timer_to_weapon_o;
-	}
+
+//this script chooses between the 3 sword arts.
+if(flood_formation_unlock || health_steal_knives_unlocked || house_of_cards_unlock){
+sword_arts_choose_script();
 }
 
 
 
 
-
+// invulnerability counts down (enemy hits are ignored while it's above 0, see Enemy_damage_applying)
 if(invuln > 0){
 invuln -= 1;
 }
 
-if(parry_cooldown>0){
-parry_cooldown-=1;
+if(parry_cooldown>0){   // parry cooldown
+parry_cooldown-=1;   // one step less
 }
 
 // (it waits while the Butterfly Effect is still going, so it only starts once the butterflies are sent)
@@ -127,8 +123,8 @@ if (state != PlayerState.PARRY && !global.gameIsPaused) {
 	parry_exhaust_timer = min(parry_exhaust_time, parry_exhaust_timer + parry_guard_regen);
 }
 
-if (block_flash > 0) {
-	block_flash -= 1;
+if (block_flash > 0) {   // the white flash after blocking a hit fades out
+	block_flash -= 1;   // one step less
 }
 
 // damage numbers above enemies count down and follow them
@@ -142,9 +138,9 @@ if (!global.gameIsPaused && (abs(push_x) > 0.1 || abs(push_y) > 0.1)) {
 	push_x *= push_friction;
 	push_y *= push_friction;
 }
-else {
-	push_x = 0;
-	push_y = 0;
+else {   // barely moving: stop the push completely
+	push_x = 0;   // no sideways push
+	push_y = 0;   // no up/down push
 }
 
 ///////////////////////////////////////////////////
@@ -160,51 +156,58 @@ if(keyboard_check_pressed(global.temp_upgrade_btn)){
 }
 
 
-if(event_go_upgrade){
+if(event_go_upgrade){   // the upgrade cards should be showing (Old Smith or the test key turned this on)
 	//only make one (this runs every step)
 	if(!instance_exists(Upgrade_system_obj)){
 		instance_create_depth(x,y,-100,Upgrade_system_obj);
 
 	}
 }
-else{
-	if(instance_exists(Upgrade_system_obj)){
-		instance_destroy(Upgrade_system_obj);
-		instance_destroy(upgrade_card_obj);
+else{   // the cards should NOT be showing:
+	if(instance_exists(Upgrade_system_obj)){   // so if they're still up, remove the dealer
+		instance_destroy(Upgrade_system_obj);   // remove the card dealer
+		instance_destroy(upgrade_card_obj);   // and every card
 	}
 }
 
 
 
 
+// run the code for whichever state he's in this step
 switch (state){
 
+	// walking around: movement, and starting attacks, dashes, parries and specials (Movement_MC_script)
 	case PlayerState.NORMAL:
 		applyMovement();
 		break;
+	// swinging: the knives, Flash Flood or a normal sword swing, depending on which is switched on
 	case PlayerState.ATTACK:
 			if(switch_weapon_to_vpk){
-				sword_art_2();
+				sword_art_2();   // throwing knives (sword_art_2_script)
 			}
 			else if(switch_weapon_to_sa3){
-				sword_art_3_script();
+				sword_art_3_script();   // Flash Flood (sword_art_3_script)
 			}
 			else{
-				attackStatePlayer();
+				attackStatePlayer();   // a normal sword swing (attackState)
 			}
 		break;
+	// dashing (dashStateMC)
 	case PlayerState.DASH:
 		dashStateMC();
 		break;
+	// guarding (parryState)
 	case PlayerState.PARRY:
 		parryStateMC();
 		break;
+	// guard broken: can't move or act (parryState)
 	case PlayerState.STUNNED:
 		stunStateMC();
 		break;
 	case PlayerState.SPECIAL:
 		specialStateMC();   //runs whichever special is equipped
 		break;
+	// dead: the death animation, then the restart countdown (playerHurtDeath)
 	case PlayerState.DEAD:
 		deathStateMC();
 		break;

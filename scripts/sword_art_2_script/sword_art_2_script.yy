@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"sword_art_2_script",
   "parent":{
-    "name":"Sword_arts",
-    "path":"folders/Main_character/Sword_arts.yy",
+    "name":"group1",
+    "path":"folders/Main_character/Sword_arts/group1.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

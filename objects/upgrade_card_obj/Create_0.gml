@@ -1,20 +1,22 @@
 
-was_owas_over = false;   //true once the mouse is already on this card, so the hover sound only plays on entryver = false;
+was_owas_over = false;   // a mistyped leftover of was_over (nothing uses it): Step makes was_over itself on its first frame, to play the hover sound once per entry
 
 
-upg = undefined;
+// upgrade_card_obj: one card in the upgrade deal. Upgrade_system_obj makes it and sets upg (the card's data),
+// its position and its size. it flips face up when hovered, and is clicked to be picked
+upg = undefined;   // the card's data from global.Character_Upgrades (the dealer sets it)
 
-card_x = 0;
-card_y = 0;
-card_w = 92;
-card_h = 140;
+card_x = 0;   // where it's drawn on the GUI (x)
+card_y = 0;   // (y)
+card_w = 92;   // its width
+card_h = 140;   // its height
 
 //this is what determines whether or not the card is face down or up 0 = down
 flip = 0;
 
-flip_spd = 0.08;
-revealed = false;
-hovered = false;
+flip_spd = 0.08;   // how fast it flips
+revealed = false;   // true once it's been hovered (it stays face up)
+hovered = false;   // true while the mouse is on it
 
 //where the card sits in the row (the dealer sets these, so "No" can put it back)
 home_x = 0;
