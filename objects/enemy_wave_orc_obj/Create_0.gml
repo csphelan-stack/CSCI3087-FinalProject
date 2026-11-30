@@ -11,8 +11,8 @@ wave_data = [
     [[enemy_orc_grunt_obj, 2],
      [enemy_orc_beserker_obj, 2]],
 
-    [[enemy_orc_beserker_obj, 2],
-     [enemy_orc_warlord_obj, 1]],
+    [[enemy_orc_beserker_obj, 5],
+     [enemy_orc_warlord_obj, 3]],
 
     // final wave: the boss
     [[enemy_boss_orc_obj, 1],
