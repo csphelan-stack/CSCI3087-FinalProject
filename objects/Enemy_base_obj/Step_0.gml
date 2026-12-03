@@ -34,19 +34,7 @@ slow_acc += global.enemy_time_scale;
 if (slow_acc < 1) exit;   // not his turn this frame
 slow_acc -= 1;
 
-//This step allows us to spin the enemy
-//I want to spin the enemy along their y axis
-// whenever the wave is pushing them along
-// and then to stun them after.
-if(spin_speed_sa3 > 0.5){
-    spin_angle_sa3 = (spin_angle_sa3 +spin_speed_sa3 )mod 360;
-    spin_speed_sa3 *=0.2;
-}
-else{
-    spin_speed_sa3 = 0;
-    spin_angle_sa3 += angle_difference(0,spin_angle_sa3) * 0.2;
 
-}
 
 
 // burning (the Dance of Dragons and its dragon set burn_timer): a little damage every burn_tick_time steps until it runs out

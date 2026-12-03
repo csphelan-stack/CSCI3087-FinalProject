@@ -16,7 +16,7 @@ if (!audio_is_playing(snd_death_music)) {
 display_set_gui_size(768, 432);
 
 // The arena hides the system cursor, so show it again here
-window_set_cursor(cr_default);
+window_set_cursor(gui_cursor_spr);
 
 // Same font and hover color guards as the start menu
 if (!variable_global_exists("font_medieval")) {
@@ -46,11 +46,12 @@ activate_item = function(_index) {
         audio_play_sound(snd_game_music, 10, true);
     }
     if (variable_global_exists("gameIsPaused")) global.gameIsPaused = false;
-    room_goto(Collesium_room);;
+    room_goto(outside_dungeon_first_level_room);
     break;
 case 1: // Main Menu
     audio_stop_sound(snd_death_music);
     if (variable_global_exists("gameIsPaused")) global.gameIsPaused = false;
+	display_set_gui_size(768, 432);
     room_goto(start_room);
     break;
 

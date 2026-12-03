@@ -24,7 +24,7 @@ function attackStatePlayer(){
 		var _dir = dir8 * 45;   // that direction as an angle
 
 		//tracks the opposite of the swing direction so we can apply knockback
-		opp_swing_dir = dir8*45+180;
+		opp_swing_dir =(dir8*45)+180 mod 360;
 
 		// Butterfly Effect: a bigger hitbox that reaches further (1 = normal)
 		var _range = butterflyOn() ? butterfly_range_mult : 1;
@@ -60,8 +60,6 @@ function attackStatePlayer(){
 
 		_hb.owner = id;   //telling the hitbox who made it
 		}
-
-
 }
 
 // _counter = true when the swing comes from a successful parry (see parrySuccess), normal attacks leave it out
@@ -73,9 +71,9 @@ function startAttackPlayer(_counter = false){
 
 	if(switch_weapon_to_vpk){   // the throwing knives are switched on
 
-		var dir8 = round(facing / 45) mod 8;   // 0-7: which of 8 directions he faces
+		var dir4 = round(facing / 90) mod 4;   // 0-7: which of 8 directions he faces
 
-		sprite_index = sword_art_2_sprites[dir8];   // the throwing sprite for that direction
+		sprite_index = sword_art_2_sprites[dir4];   // the throwing sprite for that direction
 		image_index = 0;   // from the first frame
 		image_speed = 1;   // at normal speed
 
@@ -97,7 +95,7 @@ function startAttackPlayer(_counter = false){
 	}
 	else{
 		// same direction math as the movement code: 0 = right, 1 = up, 2 = left, 3 = down
-		var dir8 = round(facing / 90) mod 4;
+		var dir8 = round(facing / 45) mod 8;
 		//this combo allows two closely followed attacks that go from right to a left attack
 		// Want to expand on this attack and make it more fun to use.
 		if(foundational_swordplay_unlocked){

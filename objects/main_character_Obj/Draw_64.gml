@@ -85,9 +85,17 @@ surface_set_target(orb_surf);   // draw onto that surface
 	gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);   // a blend mode that keeps the surface's see-through areas right where shapes overlap
 
 	//                  x            y          radius    remaining         total            icon              offx offy frame
+	if(special_equipped != SpecialState.NONE) {
 	draw_cooldown_orb(_x_special, _cy_big,   _r_big,   special_cooldown, special_cd_max, skull_knight_attack_forward_icon_spr, 0, 0, 0);
-	draw_cooldown_orb(_x_dash,    _cy_small, _r_small, dash_cooldown,    dash_cd_max,    dash_icon_spr,    2, 2, 0);   // the dash orb
-	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0);   // the parry orb
+	draw_menu_text(_x_special+15,_cy_big-30,"S",c_white,1.5,fa_center);
+	}
+	if(dash_unlock){
+	draw_cooldown_orb(_x_dash,    _cy_small, _r_small, dash_cooldown,    dash_cd_max,    dash_icon_spr,    2, 2, 0); 
+	draw_menu_text(_x_dash+15,_cy_small-20,"C",c_white,1.5,fa_center);
+	}
+	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0); 
+	// the parry orb
+	draw_menu_text(_x_parry+15,_cy_small-20,"X",c_white,1.5,fa_center);
 
 	gpu_set_blendmode(bm_normal);   // normal blending again
 surface_reset_target();   // back to drawing on the screen

@@ -1,5 +1,9 @@
 var _count = array_length(menu_items);
 
+
+
+
+
 // Keyboard / gamepad navigation
 var _up   = keyboard_check_pressed(vk_up)   || keyboard_check_pressed(ord("W")) || gamepad_button_check_pressed(0, gp_padu);
 var _down = keyboard_check_pressed(vk_down) || keyboard_check_pressed(ord("S")) || gamepad_button_check_pressed(0, gp_padd);

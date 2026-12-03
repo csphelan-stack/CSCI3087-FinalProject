@@ -17,9 +17,9 @@ boss_accent  = make_colour_rgb(110, 205, 255);
 boss_element = MAGIC_ELEMENT.ICE;
 
 // ---------- stats ----------
-total_hp        = 200;
+total_hp        = 450;
 hp              = total_hp;
-movespd         = 1.0;
+movespd         = 1.4;
 attack_damage   = global.enemy_stats.boss_skeleton.attack_damage;       // the normal swing. the other attacks are multiples of this
 attack_range    = 84;      // how close the player has to be for the normal swing
 

@@ -45,7 +45,7 @@ function Upgrade_system_data(){
 
 			name: "Shadows of a Promise",   // the title on the card
 			special: false,   // a normal card (not a special)
-			desc: $"The flooding of the world allowed the formation of a promise in the sky: Using the essence of a rainbow allows a user to teleport instantaneously leaving only a couple of fleeting shadows in their wake (Hit {global.dash_button} to dash)",   // the text shown when the card is hovered
+			desc: $"The flooding of the world allowed the formation of a promise in the sky: Using the essence of a rainbow allows a user to teleport instantaneously leaving only a couple of fleeting shadows in their wake",   // the text shown when the card is hovered
 			upgrades_possible: 1,   // how many times it can be picked
 			spriteF: card_deco_feather_spr,   // the card's front picture
 			indexF: 0,   // (which frame of it)
@@ -86,7 +86,7 @@ function Upgrade_system_data(){
 			name: "Double Rainbow",   // the title on the card
 			special: false,   // a normal card (not a special)
 			requires: "dash_unlock",   // only dealt once the player has this switched on (see upgradeCheckPossible)
-			desc: "Double rainbows are a sign of good fortune in many cultures: allows a second dash shortly following the first.",   // the text shown when the card is hovered
+			desc: "Double rainbows are a sign of good fortune in many cultures: allows a second dash to be activated shortly following the first.",   // the text shown when the card is hovered
 			    effects: [   // what picking it changes, one {stat, op, value} per line
 		{ stat: "dash_double_unlock",   op: "set"   ,  value: true },   // dash_double_unlock = true
 		{stat: "dash_ghost_count", op: "add", value:3}   // dash_ghost_count + 3
@@ -176,7 +176,7 @@ function Upgrade_system_data(){
 			name: "Sword art 1st form: House of Cards",   // the title on the card
 			special: false,   // a normal card (not a special)
 			requires: "foundational_swordplay_unlocked",   // only dealt once the player has this switched on (see upgradeCheckPossible)
-			desc: "When the bottom falls they all do: this sword ability activates after every 5 kills, and effects all enemies in a certain radius damaging and stunning all of them. Turn on this sword art by clicking 1.",   // the text shown when the card is hovered
+			desc: "When the bottom falls they all do: this sword ability activates after every 5 kills, and effects a number of enemies in a certain radius damaging and stunning them. Turn on this sword art by clicking 1.",   // the text shown when the card is hovered
 
 			effects: [   // what picking it changes, one {stat, op, value} per line
 			{ stat: "house_of_cards_unlock",     op: "set"   , value: true },   // house_of_cards_unlock = true
@@ -224,7 +224,7 @@ function Upgrade_system_data(){
 			name: "Sword art 3rd Form: Flash Flood",   // the title on the card
 			special: false,   // a normal card (not a special)
 			requires: "foundational_swordplay_unlocked",   // only dealt once the player has this switched on (see upgradeCheckPossible)
-			desc: "The ebs and flows of swordsmanship combined with the waves of the sea: this sword art allows the user to flood his surroundings on every 3rd attack stunning enemies and grouping them together.Turn on this sword art by clicking 3.",   // the text shown when the card is hovered
+			desc: "The ebs and flows of swordsmanship combined with the waves of the sea: this sword art allows the user to flood his surroundings by clicking shift and attacking stunning enemies and grouping them together. Turn on this sword art by clicking 3.",   // the text shown when the card is hovered
 
 			effects: [   // what picking it changes, one {stat, op, value} per line
 			// what picking this card changes:
@@ -254,7 +254,7 @@ function Upgrade_system_data(){
 
 			name: "Bladed Tsunami",   // the title on the card
 			special: true,   // a special: only dealt in the specials round
-			desc: $"Usually spinning in a circle extremely fast makes one sick and with the addition of a sword things get hairy, but this special ability allows one to SPIN SPIN SPIN with all the grace of a trained proffessional: ability allows a user to spin attack for a certain amount of time with the added effect of pulling enemies closer (Hold {global.special_button} to activate attack)",   // the text shown when the card is hovered
+			desc: $"Usually spinning in a circle extremely fast makes one sick and with the addition of a sword things get hairy, but this special ability allows one to spin with all the grace of a trained proffessional: ability allows a user to spin attack for a certain amount of time with the added effect of pulling enemies closer",   // the text shown when the card is hovered
 			effects: [   // what picking it changes, one {stat, op, value} per line
 				{ stat: "special_equipped", op: "set"   ,     value: SpecialState.TSUNAMI},   // special_equipped = SpecialState.TSUNAMI
 			
@@ -276,7 +276,7 @@ function Upgrade_system_data(){
 
 			name: "The Dance of Dragons",   // the title on the card
 			special: true,   // a special: only dealt in the specials round
-			desc: $"It is considered a great honor to be able to dance with a dragon as the power it gives is monumentous: the user is allowed to 'dance' around to enemies and is given a second to attack each one until the final slam. After each attack the breath of a dragon lingers on each enemy (Hold {global.special_button} to activate attack).",   // the text shown when the card is hovered
+			desc: $"It is considered a great honor to be able to dance with a dragon: the player is given the ability to 'dance' around to enemies with a short time window to attack each one until the final INFERNO.",   // the text shown when the card is hovered
 
 			effects: [   // what picking it changes, one {stat, op, value} per line
 			// what picking this card changes:
@@ -297,7 +297,7 @@ function Upgrade_system_data(){
 
 			name: "The Butterfly Effect",   // the title on the card
 			special: true,   // a special: only dealt in the specials round
-			desc: $"One small change compounds over time: once activated the player can 'tag' enemies once it rewinds the player can send butterflies to specified tagged enemies doing massive damage (Hold {global.special_button} to activate attack)",   // the text shown when the card is hovered
+			desc: $"One small change compounds over time: once activated the player can 'tag' enemies then it rewinds the player and give you a chance to send butterflies to specified tagged enemies doing massive damage",   // the text shown when the card is hovered
 
 			effects: [   // what picking it changes, one {stat, op, value} per line
 				{ stat: "special_attack_butterfly_unlock", op: "set",  value: true},   // special_attack_butterfly_unlock = true (the player has no variable called this, so applyUpgrade skips it)

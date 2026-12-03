@@ -14,7 +14,7 @@ var number_of_enemies_effected =7;   // at most 7 enemies are struck
 		// 1. Create a data structure to store the results (do this in the Create Event to avoid memory leaks)
 		var _list = ds_list_create();
 
-		var _radius = 300;   // how far away enemies can be struck
+		var _radius = 500;   // how far away enemies can be struck
 		var _target_object = Enemy_base_obj;   // any kind of enemy
 
 		// 2. Check the circle and store matching instance IDs in _list

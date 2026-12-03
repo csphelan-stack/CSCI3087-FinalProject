@@ -1,5 +1,7 @@
 footstep_timer = 0;
-audio_sound_gain(snd_footstep, 0.25, 0);
+
+
+audio_sound_gain(snd_footstep, 0.60, 0);
 
 audio_sound_gain(snd_new_room_music, 0.55, 0);
 audio_sound_gain(snd_boss_music, 0.55, 0);
@@ -162,7 +164,8 @@ choose_timer_sa = 0;
 house_of_cards_unlock = false;
 cooldown_HOC = 0;
 kill_number_HOC = 5;   // kills needed before House of Cards strikes
-gui_x_sa1 = 600;   // x of the House of Cards cards on the HUD
+gui_x_sa1 = 600; 
+text_x_add_shift_sa1 = 30// x of the House of Cards cards on the HUD
 sa1_stun = 60 * 1.5;   // how long House of Cards stuns enemies (1.5 seconds)
 stun_min = false;   // true while a House of Cards stun is being given, so the STUN state uses sa1_stun instead of the normal stun
 space_between_cards_sa1 = sprite_get_width(card_deco_building_spr) + 4;   // gap between the HUD cards: one card width + 4 px
@@ -216,10 +219,10 @@ vtk_on = false;
 vtk_wait_till_on = false;
 
 //GUI VARIABLES FOR SWORD ART 2
-gui_x_vtk = 590;
-gui_y_vtk = 395;
-text_y_add = 20;   // how far below the HUD icons the text goes
-text_x_add_shift = -15;   // nudges the HUD text left
+gui_x_vtk = 680;
+gui_y_vtk = 375;
+text_y_add = 30;   // how far below the HUD icons the text goes
+text_x_add_shift = -50;   // nudges the HUD text left
 sprite_vtk = vtk_spr;   // (not used anywhere at the moment)
 
 //SWORD ART 3 VARIABLES
@@ -250,8 +253,8 @@ sword_art_3_sprites = [sa3_attack_backwards_1_spr,sa3_attack_forwards_spr];   //
 sae3_timer_to_weapon_o = 30;   // steps between pressing Shift and Flash Flood arming
 sae3_timer_to_weapon = -1;   // -1 = not switching
 //SWORD ART 3 GUI
-gui_x_sa3_images = 590;
-sa3_gui_x = 600;
+gui_x_sa3_images = 580;
+sa3_gui_x = 670;
 
 
 
@@ -260,9 +263,24 @@ attack_hit_frame = 1;        //which frame of the swing makes the hitbox (0 = fi
 //the farthest point the sword's swoosh reaches in each direction, measured from his feet
 //(measured off frame 1, the slash, of each attack sprite at char_scale 1 - attackState multiplies it by char_scale)
 //the hitbox's far edge gets lined up with this point
-//order matches dir4:   [right,  up,  left,  down]
-attack_peak_x =         [  40,    0,0,0,   -40,    0,  0, 0];
-attack_peak_y =         [ -14,  -40,   -14,   13,-14,  -40,   -14,   13 ];
+
+
+
+// all the diagonals should have the same values just negative or pos depending on where they are
+attack_dir_diagonals = 30;
+// this is to make the attacks actually have the same length in each direction.
+// I tweaked manually until it looked and felt good.
+spawn_spot_for_all_dir = -12;
+
+//up and down are the same just get them centered with the above variable
+up_down_dir = 40;
+
+// same length both sides a little more since in testing it felt shorter than up down.
+right_left_dir = 45; 
+
+
+attack_peak_x =         [  right_left_dir,   attack_dir_diagonals, 0 , -attack_dir_diagonals,   -right_left_dir,-attack_dir_diagonals ,  0, attack_dir_diagonals];
+attack_peak_y =         [ spawn_spot_for_all_dir,  -attack_dir_diagonals + spawn_spot_for_all_dir , -up_down_dir + spawn_spot_for_all_dir, -attack_dir_diagonals+ spawn_spot_for_all_dir ,  spawn_spot_for_all_dir,attack_dir_diagonals + spawn_spot_for_all_dir,  up_down_dir + spawn_spot_for_all_dir ,   attack_dir_diagonals+spawn_spot_for_all_dir];
 attack_hit_spawned = false;  //has this swing already made its hitbox?
 
 
@@ -275,9 +293,9 @@ special_equipped = SpecialState.NONE;   //TESTING: switch between BUTTERFLY, DAN
 //reaches further, knocks back half as hard and runs twice as fast. when it ends time rewinds to when he pressed S and
 //freezes, and every tag becomes butterflies he sends to the tagged enemies he picks (the camera pans round the room to them).
 //then time restarts: each tagged enemy takes its saved hit (most of them crits) and the butterflies he sent each land a big hit
-butterfly_time        = 60 * 6;   //how long the tagging window lasts (6 seconds)
+butterfly_time        = 60 * 3;   //how long the tagging window lasts (6 seconds)
 butterfly_timer       = 0;        //counts down while it's on (0 = off)
-butterfly_cooldown_t  = 60 * 30;  //cooldown after the window ends (30 seconds)
+butterfly_cooldown_t  = 60 * 40;  //cooldown after the window ends (30 seconds)
 butterfly_attack_mult = 2.5;      //swings play this many times faster
 butterfly_cd_mult     = 3;        //the attack cooldown is this many times shorter
 butterfly_range_mult  = 1.5;      //hitboxes are this many times bigger and reach this much further
@@ -291,8 +309,8 @@ butterfly_rec_gap     = 2;        //records where everyone is every this many st
 butterfly_rewind_time = 60;       //how long the rewind takes (1 second)
 butterfly_sends_per_tag = 2;      //butterflies to send for every enemy he tagged
 butterfly_send_max    = 12;       //at most this many butterflies to send
-butterfly_send_mult   = 10;       //each butterfly hits for player_damage times this: a massive hit (and can crit, like the stored hits)
-butterfly_choose_limit = 60 * 15; //time to place them before any left over go on the enemy being picked (15 seconds, 0 = no limit)
+butterfly_send_mult   = 4;       //each butterfly hits for player_damage times this: a massive hit (and can crit, like the stored hits)
+butterfly_choose_limit = 60 * 4; //time to place them before any left over go on the enemy being picked (15 seconds, 0 = no limit)
 butterfly_go_wait     = 20;       //once the last one's placed, they wait this many steps before they all go (so you can see them)
 //the butterflies he sends
 butterfly_speed       = 5;        //how fast they fly (pixels per step)
@@ -346,7 +364,7 @@ dance_ghost_colour   = [make_colour_rgb(255, 90, 20), make_colour_rgb(224, 93, 0
 dance_burn_time      = 60 * 4;    //how long each struck enemy burns (4 seconds)
 dance_burn_tick      = 30;        //steps between burn damage (2 a second)
 dance_burn_damage    = 1;         //damage each burn tick does
-dance_cooldown_t     = 60 * 10;   //cooldown after a dance (10 seconds)
+dance_cooldown_t     = 60 * 20;   //cooldown after a dance (10 seconds)
 dance_interrupt_cd   = 60 * 8;    //shorter cooldown if he gets hit during the wind-up
 dance_enemy_scale    = 0.25;      //slow motion: enemies run at this speed while he dances (0.25 = a quarter speed, 1 = off)
 //timed strikes: press Z as he arrives
@@ -447,11 +465,11 @@ tsunami_angle        = 0;   // the angle he's whirling at
 tsunami_turn_rate    = 24;       //degrees he turns each step (bigger = faster whirl)
 tsunami_frame        = 2;        //which frame of the attack sprites he holds while whirling (the sword out)
 //moving during the tsunami: fast but hard to control (normal walk is 3)
-tsunami_speed        = 4.5;      //top speed
+tsunami_speed        = 5.5;      //top speed
 tsunami_launch       = 3;        //speed he gets launched at, the way he was facing, when it starts
-tsunami_accel        = 0.35;     //how hard the movement keys push him (lower = slower to turn = less control)
+tsunami_accel        = 0.45;     //how hard the movement keys push him (lower = slower to turn = less control)
 tsunami_drag         = 0.95;     //how much speed he keeps each step (closer to 1 = slides more)
-tsunami_wobble       = 0.2;      //how hard the current shoves him off course each step
+tsunami_wobble       = 0.3;      //how hard the current shoves him off course each step
 tsunami_vx           = 0;        //his speed during the tsunami
 tsunami_vy           = 0;   // (up/down part)
 tsunami_wobble_dir   = 0;        //which way the current is shoving him (wanders round on its own)
@@ -469,8 +487,8 @@ tsunami_drops        = [];       //the water droplets (structs, see tsunamiDrops
 tsunami_drop_max     = 160;      //most droplets at once
 tsunami_ghost_gap    = 3;        //steps between the coloured afterimages
 tsunami_ghost_timer  = 0;   // counts down to the next afterimage
-tsunami_cooldown_t   = 60*15;    //the HEAVY cooldown after the tsunami (15 seconds)
-tsunami_interrupt_cd = 60*8;     //shorter cooldown if you get hit while charging
+tsunami_cooldown_t   = 60*25;    //the HEAVY cooldown after the tsunami (15 seconds)
+tsunami_interrupt_cd = 60*15;     //shorter cooldown if you get hit while charging
 special_cooldown     = 0;   // counts down after a special; 0 = ready
 
 

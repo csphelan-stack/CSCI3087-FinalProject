@@ -3,7 +3,10 @@
 // and switches it to ENEMY_STATE.STUN once the circle is gone.
 // Called from Enemy_base_obj Step (runs as the enemy); takes nothing in.
 function enemy_push_state(){
+image_blend = c_olive;
 
+//spins the enemies around
+image_angle +=6;
 
 	if(instance_exists(circle_push_obj)){
 
@@ -20,6 +23,8 @@ function enemy_push_state(){
 
 	}
 	else{
+		//resets the angle to right side up.
+		image_angle = 0;
 		enemy_change_state(ENEMY_STATE.STUN);
 		exit;
 	}

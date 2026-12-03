@@ -17,9 +17,9 @@ boss_accent  = make_colour_rgb(225, 40, 52);
 boss_element = MAGIC_ELEMENT.BLOOD;
 
 // ---------- stats ----------
-total_hp        = 220;
+total_hp        = 280;
 hp              = total_hp;
-movespd         = 1.15;
+movespd         = 1.2;
 attack_damage   = global.enemy_stats.boss_orc.attack_damage;       // the normal swing. the other attacks are multiples of this
 attack_range    = 78;      // how close the player has to be for the normal swing
 

@@ -2,7 +2,7 @@ sprite_index = skeleton_cultist_idle_forward_spr;
 
 event_inherited();
 
-total_hp = 12;
+total_hp = 25;
 hp = total_hp;
 
 movespd = 1.5;

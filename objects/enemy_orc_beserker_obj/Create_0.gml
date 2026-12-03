@@ -19,7 +19,7 @@ event_inherited();
 // ============================================================
 
 // Give the Berserker 10 HP.
-total_hp = 20;
+total_hp = 25;
 hp = total_hp;
 
 // Give the Berserker a chase speed of 1.6.
@@ -29,7 +29,7 @@ movespd = 1.6;
 attack_damage = global.enemy_stats.orc_beserker.attack_damage;
 
 // Allow the Berserker to attack from 24 pixels away.
-attack_range = 24;
+attack_range = 30;
 
 // Make the Berserker wait 40 frames between attacks.
 attack_cooldown_max = 40;

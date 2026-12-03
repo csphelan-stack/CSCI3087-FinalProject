@@ -2,7 +2,7 @@ sprite_index = skeleton_soldier_idle_forward_spr;
 
 event_inherited();
 
-total_hp = 12;
+total_hp = 35;
 hp = total_hp;
 
 movespd = 1.5;
