@@ -10,3 +10,5 @@ if(door_was_pressed){
 		room_goto_next();
 	}
 }
+
+

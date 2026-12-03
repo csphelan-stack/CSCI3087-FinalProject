@@ -43,7 +43,7 @@ hurt_anim_spd = 1.0;
 attack_anim_spd = 1.0;
 
 //vision
-sight_range = 300;  // spotting distance
+sight_range = 400;  // spotting distance
 view_angle  = 360;  // vision cone width (360 = sees all around)
 lose_range  = 420;  // keeps chasing out to this range
 attack_range = 22;

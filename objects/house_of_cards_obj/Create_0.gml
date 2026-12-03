@@ -7,7 +7,7 @@ time_hit = 30;   // steps until alarm 0 (which has no code)
 number_of_targets_HOC = 0;   // how many targets (the script sets it)
 targets_hit=0;   // (not counted up anywhere)
 stun_time_HOC = 60 * 1.5;   // how long it stuns (1.5 seconds)
-damage_HOC = 8 *1.3;   // its damage: 8 x 1.3
+damage_HOC = 8;   // its damage: 8 x 1.3
 
 
 alarm[0] = time_hit;   // alarm 0 has no code, so this does nothing

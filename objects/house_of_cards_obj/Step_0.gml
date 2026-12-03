@@ -23,7 +23,7 @@ if (strike_frame > max(2, number_of_targets_HOC)) {
 					targets[i].hp -= damage_HOC;   // the damage
 					// and stun it. Inside with(), "other" is this House of Cards object
 					with (targets[i]) {
-						enemy_stun_state();   // note: this is the every-step stun function; putting an enemy INTO the stun needs enemy_change_state(ENEMY_STATE.STUN)
+						enemy_change_state(ENEMY_STATE.STUN);  // note: this is the every-step stun function; putting an enemy INTO the stun needs enemy_change_state(ENEMY_STATE.STUN)
 					}
 				}
 			}

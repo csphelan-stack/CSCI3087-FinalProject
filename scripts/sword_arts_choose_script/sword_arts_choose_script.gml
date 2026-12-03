@@ -60,6 +60,7 @@ function sword_arts_choose_script(){
 			sa3_wait_till_on = false;   // not waiting any more
 		}	
 		else if(choose_timer_sa <= 0 && hoc_wait_till_on){   // House of Cards was chosen
+			kill_counter_current = 0;
 			hoc_on = true;   // House of Cards on
 			hoc_wait_till_on = false;   // not waiting any more
 		}		

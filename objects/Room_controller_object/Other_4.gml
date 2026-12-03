@@ -8,4 +8,5 @@ view_camera[0] = cam;     // and make view 0 use our camera (made in Create, mov
 
 if(room == start_room || room == death_room){
 	instance_destroy(main_character_Obj);
+	instance_destroy();
 }

@@ -4,7 +4,9 @@
 // Called from Enemy_base_obj Step (runs as the enemy); takes nothing in.
 function enemy_stun_state(){
 	
-	
+	if(image_blend == c_white){
+	image_blend = c_yellow;
+	}
 
       // Reduce horizontal knockback over time.
     kb_x *= kb_friction;
@@ -28,6 +30,7 @@ function enemy_stun_state(){
 		main_character_Obj.stun_min = false;
 			
         // Return to chasing the player.
+		image_blend = c_white;
         enemy_change_state(ENEMY_STATE.CHASE);
     }
 

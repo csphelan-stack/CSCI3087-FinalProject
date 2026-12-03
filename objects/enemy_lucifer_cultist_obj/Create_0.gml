@@ -4,14 +4,14 @@ event_inherited();
 
 // cultist: weak caster, slow spell (11 frame attack, the burst is frame 5)
 hp = global.enemy_stats.lucifer_cultist.hp;
-movespd = 1.5;
+movespd = 1.7;
 attack_damage = global.enemy_stats.lucifer_cultist.attack_damage;
-attack_range = 25;
+attack_range = 30;
 stop_range = 14;
 attack_cooldown_max = 50;
 // timed to the attack sprite (12 fps = 5 steps a frame): it hits on the frame the weapon/spell lands
-attack_windup = 25;
-attack_duration = 55;
+attack_windup = 15;
+attack_duration = 50;
 knockback_power = 4;
 
 // one steady collision box (the attack frames have big weapon swings and effects in them)
