@@ -460,7 +460,7 @@ tsunami_charge_time  = 60;       //steps to fully charge (60 = 1 second)
 tsunami_charge_timer = 0;
 tsunami_charged      = false;
 tsunami_dir4         = 3;   // which of the 4 directions he faced when it started
-tsunami_time         = 300;      //how long the tsunami lasts (300 = 5 seconds)
+tsunami_time         = 60*6;      //how long the tsunami lasts (300 = 5 seconds)
 tsunami_timer        = 0;   // counts down while it runs
 tsunami_angle        = 0;   // the angle he's whirling at
 tsunami_turn_rate    = 24;       //degrees he turns each step (bigger = faster whirl)
@@ -468,7 +468,7 @@ tsunami_frame        = 2;        //which frame of the attack sprites he holds wh
 //moving during the tsunami: fast but hard to control (normal walk is 3)
 tsunami_speed        = 5.5;      //top speed
 tsunami_launch       = 3;        //speed he gets launched at, the way he was facing, when it starts
-tsunami_accel        = 0.45;     //how hard the movement keys push him (lower = slower to turn = less control)
+tsunami_accel        = 0.75;     //how hard the movement keys push him (lower = slower to turn = less control)
 tsunami_drag         = 0.95;     //how much speed he keeps each step (closer to 1 = slides more)
 tsunami_wobble       = 0.3;      //how hard the current shoves him off course each step
 tsunami_vx           = 0;        //his speed during the tsunami
