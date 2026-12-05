@@ -3,14 +3,14 @@
 // enemies here. Runs once when the game starts; takes nothing in.
 global.enemy_stats = {
     boss_cultist: { attack_damage: 20 },
-    boss_orc: { attack_damage: 15 },
+    boss_orc: { attack_damage: 9 },
     boss_projectile: { damage: 2 },
     boss_skeleton: { attack_damage: 17 },
     enemy_base: { attack_damage: 4 },
-    lucifer_ancient_skeleton: { hp: 150, attack_damage: 20 },
+    lucifer_ancient_skeleton: { hp: 65, attack_damage: 20 },
     lucifer_cultist: { hp: 15, attack_damage: 4 },
     lucifer_necromancer: { hp: 15, attack_damage: 7 },
-    lucifer_skeleton_king: { hp: 90, attack_damage: 10 },
+    lucifer_skeleton_king: { hp: 60, attack_damage: 15 },
     lucifer_warrior: { hp: 20, attack_damage: 6},
     magic_circle: { damage: 2 },
     orc_beserker: { attack_damage: 5 },

@@ -4,6 +4,7 @@ damage = global.player_attack.damage;   // default damage (attackStatePlayer rep
 
 knockback = main_character_Obj.knockback;   // how hard it knocks enemies (the player's knockback)
 
+sprite_index = main_character_Obj.hitbox_obj_spr;
 
 
 life = 8;   // steps before it disappears

@@ -34,6 +34,9 @@ if (!wave_active && current_wave < array_length(wave_data)){
         //reset number spawned
         spawned_this_wave = 0;
 
+		// Reset enemy spawn timer
+		spawn_timer = 0;
+		
         //clear previous wave's queue
         wave_queue = [];
 
@@ -62,9 +65,26 @@ if (!wave_active && current_wave < array_length(wave_data)){
     }
 }
 
-//spawn next enemy if the wave still has enemies queued
+// Spawn next enemy if the wave still has enemies queued
 if (wave_active && spawned_this_wave < array_length(wave_queue)) {
-    enemy_wave_spawn_next();
+
+    // Countdown to next spawn
+    if (spawn_timer > 0) {
+        spawn_timer--;
+    }
+
+    // Spawn when timer reaches zero
+    if (spawn_timer <= 0) {
+
+        var _before = spawned_this_wave;
+
+        enemy_wave_spawn_next();
+
+        // Only reset timer if an enemy successfully spawned
+        if (spawned_this_wave > _before) {
+            spawn_timer = spawn_delay;
+        }
+    }
 }
 
 //check if every queued enemy has spawned

@@ -131,7 +131,7 @@ function Upgrade_system_data(){
 			//greater defense: blocked hits drain 20% less of the guard meter
 			{ stat: "parry_hit_cost",     op: "mult"   , value: 0.8 },   // parry_hit_cost x 0.8
 			//longer parry time: the guard meter is 20% bigger, so the guard can be held longer
-			{ stat: "parry_exhaust_time", op: "mult"   , value: 1.2 },   // parry_exhaust_time x 1.2
+			{ stat: "parry_exhaust_time", op: "mult"   , value: 1.3 },   // parry_exhaust_time x 1.2
 			],
 			spriteF: card_fantasy_shield_spr,   // the card's front picture
 			indexF: 10,   // (which frame of it)
@@ -154,8 +154,9 @@ function Upgrade_system_data(){
 
 			effects: [   // what picking it changes, one {stat, op, value} per line
 			{ stat: "foundational_swordplay_unlocked",     op: "set"   , value: true},   // foundational_swordplay_unlocked = true
-			{stat: "normal_attack_speed", op: "add", value:.3},   // normal_attack_speed + .3
+			{stat: "normal_attack_speed", op: "add", value:.4},   // normal_attack_speed + .3
 			{stat: "attack_recoil", op: "set", value:1},   // attack_recoil = 1
+			{stat: "hitbox_obj_spr", op: "set", value:main_character_upgraded_hitbox_spr},
 			],
 			spriteF: card_fantasy_sword_spr,   // the card's front picture
 			indexF: 12,   // (which frame of it)

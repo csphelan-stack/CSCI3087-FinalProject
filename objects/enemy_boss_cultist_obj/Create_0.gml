@@ -17,9 +17,9 @@ boss_accent  = make_colour_rgb(120, 235, 70);
 boss_element = MAGIC_ELEMENT.POISON;
 
 // ---------- stats ----------
-total_hp        = 320;
+total_hp        = 200;
 hp              = total_hp;
-movespd         = 1.5;
+movespd         = 1.3;
 attack_damage   = global.enemy_stats.boss_cultist.attack_damage;       // the normal attack. the other attacks are multiples of this
 attack_range    = 80;      // how close the player has to be for the soul burst
 
