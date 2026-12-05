@@ -59,6 +59,7 @@ mask_index = adventurer_mask_spr;
 //combo has to be unlocked for this to work.
 //combo idea is this: When we swing normally it has the same amount of time between each swing but
 //if we combo we can swing the second time faster.
+hitbox_obj_spr = main_character_hitbox_spr;
 combo_attack_speed = 1.7;
 combo_timer_period_full = 50;
 combo_timer_period = 0;   // steps left to press attack again for the second combo swing
@@ -127,7 +128,7 @@ dash_queued_double = false;   // a dash press saved during the first dash, so th
 facing = 270; // start facing down (toward the camera)
 sword_damage = 4;   // base sword damage, used to work out Flash Flood's damage (sa3_damage)
 
-total_hp = 50;   // his maximum health
+total_hp = 60;   // his maximum health
 hp = total_hp;   // starts at full health
 
 //knockback to hit enemies away
@@ -254,7 +255,7 @@ sae3_timer_to_weapon_o = 30;   // steps between pressing Shift and Flash Flood a
 sae3_timer_to_weapon = -1;   // -1 = not switching
 //SWORD ART 3 GUI
 gui_x_sa3_images = 580;
-sa3_gui_x = 670;
+sa3_gui_x = 650;
 
 
 
@@ -512,12 +513,12 @@ dash_cooldown = 0;
 
 
 // -----damage taking variables
-invuln_time = 30; // steps until he can be hit again
+invuln_time = 40; // steps until he can be hit again
 invuln = 0;
 
 
 //real player damage spot
-player_damage = 4;
+player_damage = 5;
 //normal swing is 4
 counter_damage = round(player_damage*1.5);
 
@@ -540,7 +541,7 @@ perfect_p_unlocked = false;   // set by the Perfect Parry card: hits right as th
 
 //---parry: block + perfect parry (see the top of parryState for how it all fits together)---
 //perfect parry: a hit this many steps after pressing parry is parried perfectly (no damage + auto counter)
-parry_perfect_window = 6;
+parry_perfect_window = 8;
 parry_perfect_timer = 0;
 
 //parry cooldowns
@@ -551,7 +552,7 @@ parry_cooldown = 0;
 //guard meter: drains while guarding and when blocking hits, refills when not guarding
 parry_exhaust_time = 60*3;            //full meter (also = how long you can hold the guard with no hits)
 parry_exhaust_timer = parry_exhaust_time;
-parry_hit_cost = 15;                  //meter lost per point of damage blocked (a 3 damage hit = 45)
+parry_hit_cost = 10;                  //meter lost per point of damage blocked
 parry_guard_regen = 2;                //meter gained per step while not guarding
 parry_perfect_refund = 60;            //meter given back by a perfect parry
 
@@ -672,7 +673,7 @@ orb_surf = -1;
 //---hurt flinch + death (see playerHurtDeath)---
 hurt_flinch_time = 20;    //steps the hurt animation shows after a hit (4 frames at 12 fps)
 hurt_timer = 0;
-death_hold_time = 60;     //steps he lies on the ground after the death animation before the restart
+death_hold_time = 90;     //steps he lies on the ground after the death animation before the restart
 death_hold_timer = -1;
 
 

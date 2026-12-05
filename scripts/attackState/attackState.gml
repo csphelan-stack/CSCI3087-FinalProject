@@ -39,7 +39,8 @@ function attackStatePlayer(){
 		var _hx = x + attack_peak_x[dir8] * char_scale * _range - lengthdir_x(_half_w, _dir);   // the hitbox's x
 		var _hy = y + attack_peak_y[dir8] * char_scale * _range - lengthdir_y(_half_h, _dir);   // and y
 
-		var _hb = instance_create_layer(_hx, _hy, layer, main_character_hitbox_obj);   // make the hitbox on his layer
+		var _hb = instance_create_layer(_hx, _hy, layer, main_character_hitbox_obj); 	// make the hitbox on his layer
+
 		_hb.image_xscale = _range;   // bigger during the Butterfly Effect (x)
 		_hb.image_yscale = _range;   // (y)
 
