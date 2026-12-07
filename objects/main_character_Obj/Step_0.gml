@@ -148,9 +148,6 @@ else {   // barely moving: stop the push completely
 //UPGRADE SYSTEM START: RN IT IS JUST A BUTTON PRESS NEEDS TO BE AN EVENT TRIGGER
 //
 //////////////////////////////////////////////////
-
-////
-//// DELETE BEFORE FINAL PRES
 if(keyboard_check_pressed(global.temp_upgrade_btn)){
 	event_go_upgrade = !event_go_upgrade;	
 }

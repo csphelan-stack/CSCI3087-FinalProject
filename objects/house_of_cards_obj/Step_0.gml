@@ -11,7 +11,8 @@ if (strike_frame > max(2, number_of_targets_HOC)) {
 	else{
 		target_drawn = false;   // not this step
 	}
-
+	
+	
 
 		for(var i =0; i<=number_of_targets_HOC-1;i++){   // each target
 

@@ -196,7 +196,7 @@ knife_throws_before_switching_back_o = 7;
 knife_throws_before_switching_back = knife_throws_before_switching_back_o;
 original_space_between =(-1*sprite_get_width(vtk_spr) +25);   // degrees between the knives in the fan
 space_between_knives = 8;   // gap between the knife icons on the HUD
-throwing_knfe_cooldown_total = 60 *7;   // the cooldown after the knives run out (7 seconds)
+throwing_knfe_cooldown_total = 60 *12;   // the cooldown after the knives run out (7 seconds)
 throwing_knfe_cooldown=0;   // counts down to 0
 opp_swing_dir_vtk = 0;   // the throw's direction, used for the recoil push
 vtk_recoil = 5;   // how far a throw pushes him back
@@ -227,11 +227,11 @@ text_x_add_shift = -50;   // nudges the HUD text left
 sprite_vtk = vtk_spr;   // (not used anywhere at the moment)
 
 //SWORD ART 3 VARIABLES
-knockback_sa3 =10;
-swept_away_time = 40;
+knockback_sa3 =18;
+swept_away_time = 60;
 switch_weapon_to_sa3 = false;   // true while Flash Flood is armed
 flood_formation_unlock = false;   // set by the Flash Flood card
-swept_away_speed = 1;   // (not used anywhere at the moment)
+//swept_away_speed = 1;   // (not used anywhere at the moment)
 attack_sa3_hit_spawned = false;   // true once this swing's waves have been made
 flood_formation_finished = false;   // circle_push_obj sets this when its circle has finished growing
 
@@ -243,18 +243,18 @@ sa3_wait_till_on = false;
 
 sa3_frame_spawn = 5;   // the Flash Flood swing's frame that releases the waves
 
-sa3_cooldown_time_o = 60*4;   // cooldown after Flash Flood (4 seconds)
+sa3_cooldown_time_o = 60*8;   // cooldown after Flash Flood (4 seconds)
 sa3_cooldown_time = 0;   // counts down to 0
 
 //less damage then current max
 sa3_damage = sword_damage*.25;
-sa3_stun_time = 60;   // stun handed to each wave (the push state's stun uses the enemy's own time)
+sa3_stun_time = 60*5;   // stun handed to each wave (the push state's stun uses the enemy's own time)
 
 sword_art_3_sprites = [sa3_attack_backwards_1_spr,sa3_attack_forwards_spr];   // Flash Flood swing sprites: [facing up, facing down]
 sae3_timer_to_weapon_o = 30;   // steps between pressing Shift and Flash Flood arming
 sae3_timer_to_weapon = -1;   // -1 = not switching
 //SWORD ART 3 GUI
-gui_x_sa3_images = 580;
+gui_x_sa3_images = 560;
 sa3_gui_x = 650;
 
 
