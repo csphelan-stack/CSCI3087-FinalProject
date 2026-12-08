@@ -31,6 +31,6 @@ if (is_array(portrait_crop)) {
     draw_set_valign(fa_top);
     draw_set_colour(c_white);
     draw_text_ext_transformed(dialogue_box_x + 16, dialogue_box_y + 34, string_copy(lines[index], 1, floor(shown)), 18, (dialogue_width - 32) / _scale, _scale, _scale, 0);
-	
+
 }
 

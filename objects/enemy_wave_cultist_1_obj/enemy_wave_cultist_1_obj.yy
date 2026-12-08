@@ -1,21 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"object_healing_fountain",
+  "%Name":"enemy_wave_cultist_1_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"object_healing_fountain",
+  "name":"enemy_wave_cultist_1_obj",
   "overriddenProperties":[],
   "parent":{
-    "name":"Main_character",
-    "path":"folders/Main_character.yy",
+    "name":"wave_scripts_objs",
+    "path":"folders/EnemyAI/wave_scripts_objs.yy",
   },
   "parentObjectId":{
-    "name":"wall_obj",
-    "path":"objects/wall_obj/wall_obj.yy",
+    "name":"enemy_wave_manager_obj",
+    "path":"objects/enemy_wave_manager_obj/enemy_wave_manager_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -34,10 +32,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_blood_fountain_small",
-    "path":"sprites/spr_blood_fountain_small/spr_blood_fountain_small.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

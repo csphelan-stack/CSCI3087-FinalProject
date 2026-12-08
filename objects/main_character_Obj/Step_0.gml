@@ -64,10 +64,10 @@ if(throwing_knfe_cooldown>0){   // Vampire Knives cooldown (after they run out)
 
 // the short delays between pressing Shift and the weapon actually switching (-1 = not switching)
 if(sae3_timer_to_weapon >=0){   // Flash Flood's switch delay
-	sae3_timer_to_weapon--;	
+	sae3_timer_to_weapon--;
 }
 if(sae2_timer_to_weapon >=0){   // the knives' switch delay
-	sae2_timer_to_weapon--;	
+	sae2_timer_to_weapon--;
 }
 
 
@@ -149,7 +149,7 @@ else {   // barely moving: stop the push completely
 //
 //////////////////////////////////////////////////
 if(keyboard_check_pressed(global.temp_upgrade_btn)){
-	event_go_upgrade = !event_go_upgrade;	
+	event_go_upgrade = !event_go_upgrade;
 }
 
 
@@ -213,11 +213,11 @@ switch (state){
 
 var _moved = point_distance(x, y, xprevious, yprevious) > 0.5;
 if (_moved) {
-    if (footstep_timer <= 0) {
-        audio_play_sound(snd_footstep, 4, false);
-        footstep_timer = 18;
-    }
+	if (footstep_timer <= 0) {
+		audio_play_sound(snd_footstep, 4, false);
+		footstep_timer = 18;
+	}
 } else {
-    audio_stop_sound(snd_footstep);
-    footstep_timer = 0;
+	audio_stop_sound(snd_footstep);
+	footstep_timer = 0;
 }

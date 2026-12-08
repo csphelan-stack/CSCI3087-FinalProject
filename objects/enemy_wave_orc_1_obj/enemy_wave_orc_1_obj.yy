@@ -1,21 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"obj_interior_npc",
+  "%Name":"enemy_wave_orc_1_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_interior_npc",
+  "name":"enemy_wave_orc_1_obj",
   "overriddenProperties":[],
   "parent":{
-    "name":"npcs",
-    "path":"folders/npcs.yy",
+    "name":"wave_scripts_objs",
+    "path":"folders/EnemyAI/wave_scripts_objs.yy",
   },
   "parentObjectId":{
-    "name":"wall_obj",
-    "path":"objects/wall_obj/wall_obj.yy",
+    "name":"enemy_wave_manager_obj",
+    "path":"objects/enemy_wave_manager_obj/enemy_wave_manager_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

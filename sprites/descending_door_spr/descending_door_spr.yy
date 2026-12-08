@@ -1,6 +1,6 @@
 {
   "$GMSprite":"v2",
-  "%Name":"descending_door",
+  "%Name":"descending_door_spr",
   "bboxMode":0,
   "bbox_bottom":280,
   "bbox_left":27,
@@ -29,7 +29,7 @@
   "layers":[
     {"$GMImageLayer":"","%Name":"547aa60e-4114-44a8-9ec1-374d44ab87c7","blendMode":0,"displayName":"default","isLocked":false,"name":"547aa60e-4114-44a8-9ec1-374d44ab87c7","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
-  "name":"descending_door",
+  "name":"descending_door_spr",
   "nineSlice":null,
   "origin":9,
   "parent":{
@@ -41,7 +41,7 @@
   "resourceVersion":"2.0",
   "sequence":{
     "$GMSequence":"v1",
-    "%Name":"descending_door",
+    "%Name":"descending_door_spr",
     "autoRecord":true,
     "backdropHeight":768,
     "backdropImageOpacity":0.5,
@@ -65,7 +65,7 @@
       "resourceType":"KeyframeStore<MomentsEventKeyframe>",
       "resourceVersion":"2.0",
     },
-    "name":"descending_door",
+    "name":"descending_door_spr",
     "playback":1,
     "playbackSpeed":3.0,
     "playbackSpeedType":0,
@@ -77,31 +77,31 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"279f5906-e829-4b7c-8982-3b950518588d","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"279f5906-e829-4b7c-8982-3b950518588d","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"f1f935d7-4a3e-4d58-9f5e-a4abd36de92f","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"02e064ad-459d-4dc6-b4b6-4282a6cfd9b1","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"02e064ad-459d-4dc6-b4b6-4282a6cfd9b1","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"2cfd2523-58c9-4180-9bfe-ed92765f1751","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"53f7fb9c-8cd1-4a4b-af89-a0409774a9da","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"53f7fb9c-8cd1-4a4b-af89-a0409774a9da","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"b69399d2-f7f2-407a-a8d4-fc2a878b2c68","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"494990ec-f25a-48b1-9a67-6d3aadd7b6d4","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"494990ec-f25a-48b1-9a67-6d3aadd7b6d4","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"5ba3eb28-4847-4e05-8bd6-54afe95e4d96","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2be9926c-f1c4-493c-b255-b85811f43978","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2be9926c-f1c4-493c-b255-b85811f43978","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"d41dc6d4-3371-4927-88c1-f8adaba4cb72","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e3748191-3689-425f-b995-be01b30bbb0d","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e3748191-3689-425f-b995-be01b30bbb0d","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"5fb81a12-45f6-4ef0-9822-584db06c7a34","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e600c1b4-6d6e-4764-ac58-07754e7dd121","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e600c1b4-6d6e-4764-ac58-07754e7dd121","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"c848d3b5-2624-417b-8d14-492e409d3539","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"dc059c84-b10b-45aa-a767-4aa8eb5df7f3","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"dc059c84-b10b-45aa-a767-4aa8eb5df7f3","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"e440f2ac-baff-488a-8cb3-4df1c869cf89","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f30d32a9-76d0-425d-a52b-d0f96c6431ba","path":"sprites/descending_door/descending_door.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f30d32a9-76d0-425d-a52b-d0f96c6431ba","path":"sprites/descending_door_spr/descending_door_spr.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"115ff7e7-c4cf-4f2a-adb2-3425591a4545","IsCreationKey":false,"Key":8.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],

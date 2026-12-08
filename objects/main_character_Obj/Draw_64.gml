@@ -93,10 +93,10 @@ surface_set_target(orb_surf);   // draw onto that surface
 	draw_hud_key(_x_special+15, _cy_big-30, global.special_button);   // the special's key (shows the new key if it was changed in Settings)
 	}
 	if(dash_unlock){
-	draw_cooldown_orb(_x_dash,    _cy_small, _r_small, dash_cooldown,    dash_cd_max,    dash_icon_spr,    2, 2, 0); 
+	draw_cooldown_orb(_x_dash,    _cy_small, _r_small, dash_cooldown,    dash_cd_max,    dash_icon_spr,    2, 2, 0);
 	draw_hud_key(_x_dash+15, _cy_small-20, global.dash_button);   // the dash key
 	}
-	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0); 
+	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0);
 	// the parry orb
 	draw_hud_key(_x_parry+15, _cy_small-20, global.parry_button);   // the parry / block key
 

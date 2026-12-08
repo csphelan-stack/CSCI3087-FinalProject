@@ -1,20 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_wave_orc_obj_1",
+  "%Name":"death_animation_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":7,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_wave_orc_obj_1",
+  "name":"death_animation_obj",
   "overriddenProperties":[],
   "parent":{
-    "name":"wave_scripts_objs",
-    "path":"folders/EnemyAI/wave_scripts_objs.yy",
+    "name":"Room_settings",
+    "path":"folders/Room_settings.yy",
   },
-  "parentObjectId":{
-    "name":"enemy_wave_manager_obj",
-    "path":"objects/enemy_wave_manager_obj/enemy_wave_manager_obj.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -32,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"adventurer_death_backward_spr",
+    "path":"sprites/adventurer_death_backward_spr/adventurer_death_backward_spr.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

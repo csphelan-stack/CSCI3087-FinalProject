@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_wave_skeleton_obj_1",
+  "%Name":"enemy_wave_skeleton_1_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_wave_skeleton_obj_1",
+  "name":"enemy_wave_skeleton_1_obj",
   "overriddenProperties":[],
   "parent":{
     "name":"wave_scripts_objs",

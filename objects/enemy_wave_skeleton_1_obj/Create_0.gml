@@ -14,7 +14,7 @@ wave_data = [
     [[enemy_skeleton_soldier_obj, 3],
      [enemy_skeleton_king_obj, 2],
      [enemy_lucifer_skeleton_king_obj,1]],
-	 
+
 
     [[enemy_skeleton_soldier_obj, 6],
      [enemy_skeleton_king_obj, 3],
