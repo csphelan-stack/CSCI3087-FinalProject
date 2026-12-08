@@ -108,7 +108,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Colosseum",
   "resources":[
@@ -437,6 +437,7 @@
     {"id":{"name":"dungeon_tiles_spr","path":"sprites/dungeon_tiles_spr/dungeon_tiles_spr.yy",},},
     {"id":{"name":"dungeon_trap_plate_tiles_spr","path":"sprites/dungeon_trap_plate_tiles_spr/dungeon_trap_plate_tiles_spr.yy",},},
     {"id":{"name":"dungeon_trap_saw_tiles_spr","path":"sprites/dungeon_trap_saw_tiles_spr/dungeon_trap_saw_tiles_spr.yy",},},
+    {"id":{"name":"end_cutscene_spr","path":"sprites/end_cutscene_spr/end_cutscene_spr.yy",},},
     {"id":{"name":"enemy_spawn_zone_spr","path":"sprites/enemy_spawn_zone_spr/enemy_spawn_zone_spr.yy",},},
     {"id":{"name":"face_portrait_spr","path":"sprites/face_portrait_spr/face_portrait_spr.yy",},},
     {"id":{"name":"fortress_char1_attack_1_spr","path":"sprites/fortress_char1_attack_1_spr/fortress_char1_attack_1_spr.yy",},},

@@ -663,6 +663,7 @@ u_saturation = shader_get_uniform(parryShader, "u_saturation");   // how strong 
 dash_cd_max    = dash_cooldown_t;   dash_cd_prev    = 0;
 parry_cd_max   = parry_cooldown_t;  parry_cd_prev   = 0;
 special_cd_max = tsunami_cooldown_t; special_cd_prev = 0;
+attack_cd_max  = attack_cooldown_time; attack_cd_prev  = 0;   // (and the normal attack's)
 
 //UI cluster dimmer
 orb_surf = -1;

@@ -27,5 +27,6 @@ wave_data = [
 
     // final wave: the boss
     [[enemy_boss_skeleton_obj, 1],
-     [enemy_skeleton_soldier_obj, 8]]
+     [enemy_skeleton_soldier_obj, 8],
+     [enemy_lucifer_necromancer_obj,2]]
 ];
