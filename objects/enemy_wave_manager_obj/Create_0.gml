@@ -87,7 +87,7 @@ global.waves_complete = false;
     
 	
 // Time between individual enemy spawns
-spawn_delay = 60;
+spawn_delay = 120;
 
 // Countdown until next enemy
 spawn_timer = 0;

@@ -272,6 +272,16 @@ function key_name(_key){
 }
 
 
+// draws a control's CURRENT key next to its HUD orb (main_character_Obj Draw GUI), so a rebound key shows up there too.
+// one-letter keys are drawn at full size; longer names ("Space", "Shift", "Page Down") shrink to fit _max_w
+function draw_hud_key(_x, _y, _key, _scale = 1.5, _max_w = 40){
+	var _text = key_name(_key);   // the key's name, same as on the Settings page
+	var _w = menu_text_width(_text) * _scale;   // how wide it would be
+	if (_w > _max_w) _scale *= _max_w / _w;   // too wide: shrink it so it doesn't run into the next orb
+	draw_menu_text(_x, _y, _text, c_white, _scale, fa_center);
+}
+
+
 
 // ---------------- pause menu pages ----------------
 // these run inside Settings_Obj, so they use its layout variables (see its Create event)

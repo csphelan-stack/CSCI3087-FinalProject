@@ -90,19 +90,19 @@ surface_set_target(orb_surf);   // draw onto that surface
 	//                  x            y          radius    remaining         total            icon              offx offy frame
 	if(special_equipped != SpecialState.NONE) {
 	draw_cooldown_orb(_x_special, _cy_big,   _r_big,   special_cooldown, special_cd_max, skull_knight_attack_forward_icon_spr, 0, 0, 0);
-	draw_menu_text(_x_special+15,_cy_big-30,"S",c_white,1.5,fa_center);
+	draw_hud_key(_x_special+15, _cy_big-30, global.special_button);   // the special's key (shows the new key if it was changed in Settings)
 	}
 	if(dash_unlock){
 	draw_cooldown_orb(_x_dash,    _cy_small, _r_small, dash_cooldown,    dash_cd_max,    dash_icon_spr,    2, 2, 0); 
-	draw_menu_text(_x_dash+15,_cy_small-20,"C",c_white,1.5,fa_center);
+	draw_hud_key(_x_dash+15, _cy_small-20, global.dash_button);   // the dash key
 	}
 	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0); 
 	// the parry orb
-	draw_menu_text(_x_parry+15,_cy_small-20,"X",c_white,1.5,fa_center);
+	draw_hud_key(_x_parry+15, _cy_small-20, global.parry_button);   // the parry / block key
 
 	// the normal attack orb (the last argument is false: the swing cooldown is only a few steps, so no seconds number)
 	draw_cooldown_orb(_x_attack,  _cy_small, _r_small, attack_cooldown,  attack_cd_max,  gui_icon_sword_spr, 0, 0, 0, false);
-	draw_menu_text(_x_attack+15,_cy_small-20,"Z",c_white,1.5,fa_center);
+	draw_hud_key(_x_attack+15, _cy_small-20, global.attack_button);   // the attack key
 
 	gpu_set_blendmode(bm_normal);   // normal blending again
 surface_reset_target();   // back to drawing on the screen
