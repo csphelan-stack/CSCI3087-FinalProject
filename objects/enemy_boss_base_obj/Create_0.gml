@@ -9,6 +9,8 @@
 // Do everything a normal enemy does first.
 event_inherited();
 
+body_radius = 36;   // bosses are bigger
+
 // This enemy is a boss (turns on the boss code in the enemy scripts).
 boss_enabled = true;
 
@@ -63,3 +65,5 @@ lose_range  = 700;                  // how far the player has to run to lose the
 // Bosses are drawn at their real size.
 image_xscale = 1;
 image_yscale = 1;
+
+

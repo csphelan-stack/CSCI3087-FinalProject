@@ -80,6 +80,8 @@ attack_hit_done = false;
 
 knockback_power = 4;// when he gets hit btw
 
+body_radius = 14;   // how close two enemies may get (pixels); about half an enemy's width
+
 
 // ============================================================
 // WANDER / STATE TIMERS
@@ -152,3 +154,4 @@ spin_speed_sa3 = 0;
 spin_angle_sa3 =0;
 
 state_timer_stun = 60*2;
+

@@ -50,6 +50,33 @@ function enemy_apply_movement(){
     // calculate next Y position
     var _next_y = y + kb_y;
 
+        // ---- keep enemies from standing inside each other ----
+    if (state != ENEMY_STATE.DEAD){
+        var _list = ds_list_create();
+        var _n = collision_circle_list(x, y, body_radius + 40, Enemy_base_obj, false, true, _list, false);
+
+        for (var i = 0; i < _n; i++){
+            var _o = _list[| i];
+            if (_o.state == ENEMY_STATE.DEAD) continue;
+
+            var _min  = body_radius + _o.body_radius;
+            var _dist = point_distance(x, y, _o.x, _o.y);
+
+            if (_dist < _min){
+                var _dir  = (_dist > 0.1) ? point_direction(_o.x, _o.y, x, y) : irandom(359);
+                var _push = (_min - _dist) * 0.25;     // a fraction each frame, so they slide apart smoothly
+                if (boss_enabled) _push *= 0.25;       // a boss is hard to shove
+
+                var _px = x + lengthdir_x(_push, _dir);
+                var _py = y + lengthdir_y(_push, _dir);
+
+                if (!place_meeting(_px, y, wall_obj)) x = _px;
+                if (!place_meeting(x, _py, wall_obj)) y = _py;
+            }
+        }
+
+        ds_list_destroy(_list);
+    }
     // check for wall
     if (!place_meeting(x, _next_y, wall_obj)){
         // move vertically
@@ -58,3 +85,4 @@ function enemy_apply_movement(){
 
 	
 }
+

@@ -56,10 +56,12 @@ draw_sprite_ext(orb_frame_glass_spr, 0, _x + _frame_off_x, _y + _frame_off_y, 1,
 if (dash_cooldown    > dash_cd_prev)    dash_cd_max    = dash_cooldown;
 if (parry_cooldown   > parry_cd_prev)   parry_cd_max   = parry_cooldown;   // (same for the parry)
 if (special_cooldown > special_cd_prev) special_cd_max = special_cooldown;   // (and the special)
+if (attack_cooldown  > attack_cd_prev)  attack_cd_max  = attack_cooldown;    // (and the normal attack)
 // remember this step's values to compare against next step
 dash_cd_prev    = dash_cooldown;
 parry_cd_prev   = parry_cooldown;
 special_cd_prev = special_cooldown;
+attack_cd_prev  = attack_cooldown;
 
 // layout
 var _r_small = 18;   // radius of the dash and parry orbs
@@ -73,6 +75,7 @@ var _cy_big   = display_get_gui_height() - _pad - _r_big;   // the big orb's cen
 var _x_special = _pad + _r_big;   // the special orb on the left
 var _x_dash    = _x_special + _r_big + _spacing + _r_small;   // then the dash orb
 var _x_parry   = _x_dash + _r_small * 2 + _spacing;   // then the parry orb
+var _x_attack  = _x_parry + _r_small * 2 + _spacing;   // then the normal attack orb
 
 // draw the three orbs onto one surface, then fade the surface as a whole
 var _gw = display_get_gui_width();   // the screen's size in GUI pixels
@@ -96,6 +99,10 @@ surface_set_target(orb_surf);   // draw onto that surface
 	draw_cooldown_orb(_x_parry,   _cy_small, _r_small, parry_cooldown,   parry_cd_max,   parry_icon_spr,   1, 0, 0); 
 	// the parry orb
 	draw_menu_text(_x_parry+15,_cy_small-20,"X",c_white,1.5,fa_center);
+
+	// the normal attack orb (the last argument is false: the swing cooldown is only a few steps, so no seconds number)
+	draw_cooldown_orb(_x_attack,  _cy_small, _r_small, attack_cooldown,  attack_cd_max,  gui_icon_sword_spr, 0, 0, 0, false);
+	draw_menu_text(_x_attack+15,_cy_small-20,"Z",c_white,1.5,fa_center);
 
 	gpu_set_blendmode(bm_normal);   // normal blending again
 surface_reset_target();   // back to drawing on the screen
