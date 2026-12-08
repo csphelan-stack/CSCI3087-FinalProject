@@ -13,6 +13,6 @@ wave_data = [
 
     [[enemy_orc_beserker_obj, 2],
      [enemy_orc_warlord_obj, 3],
-	]
+    ]
 
 ];

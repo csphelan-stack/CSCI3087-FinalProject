@@ -34,7 +34,7 @@ door_was_pressed = false;      // becomes true when D is pressed, so Animation E
 // (this replaces hiding the "door_upgrade" layer, which only the outside room had, so the door
 //  showed from the start in every other room. hiding the door itself works in every room.)
 visible = false;
-sprite_index = descending_door;
+sprite_index = descending_door_spr;
   // closed on frame 0, open on the last frame
 next_room = interior_room;                            // where this door always goes
 sprite_open = true;                                   // has to be true before Step lets the door open

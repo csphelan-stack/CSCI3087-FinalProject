@@ -37,7 +37,7 @@ enum BOSS_ATTACK {
     SPECIAL
 }
 
-// state_timer is kept at this while a boss attacks 
+// state_timer is kept at this while a boss attacks
 // makes a boss unstunnable / only a parry can offset this
 #macro BOSS_SENTINEL -999
 

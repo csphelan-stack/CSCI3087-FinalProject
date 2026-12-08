@@ -14,15 +14,15 @@ if(instance_exists(enemy_wave_manager_obj)){
 	instance_destroy(enemy_wave_manager_obj);
 }
 
-	if(image_index < image_number-1 && sprite_index == descending_door){
+	if(image_index < image_number-1 && sprite_index == descending_door_spr){
 		image_speed = 1;
 	}
 	else if (!door_was_pressed){
-		
+
 		image_index = 0;
 		image_speed = 0;
-		sprite_index =village_door_panel_opening_front_spr; 
-		
+		sprite_index =village_door_panel_opening_front_spr;
+
 		var _cam = view_camera[0];
 
 		if (shake_time > 0) {
@@ -36,8 +36,8 @@ if(instance_exists(enemy_wave_manager_obj)){
 		    shake_time--;
 		}
 
-	}	
-	
+	}
+
 
 	// D was pressed this step, and the player is within "radius" pixels of the door
 	if(keyboard_check_pressed(door_open_button) && collision_circle(x,y,radius,main_character_Obj,false,false)){
@@ -47,11 +47,11 @@ if(instance_exists(enemy_wave_manager_obj)){
 			door_was_pressed = true;   // so Animation End goes to the interior room when it finishes
 		}
 	}
-	
-		
 
 
-	
+
+
+
 }
 
 

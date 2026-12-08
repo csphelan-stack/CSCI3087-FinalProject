@@ -165,7 +165,7 @@ choose_timer_sa = 0;
 house_of_cards_unlock = false;
 cooldown_HOC = 0;
 kill_number_HOC = 5;   // kills needed before House of Cards strikes
-gui_x_sa1 = 600; 
+gui_x_sa1 = 600;
 text_x_add_shift_sa1 = 30// x of the House of Cards cards on the HUD
 sa1_stun = 60 * 1.5;   // how long House of Cards stuns enemies (1.5 seconds)
 stun_min = false;   // true while a House of Cards stun is being given, so the STUN state uses sa1_stun instead of the normal stun
@@ -212,10 +212,10 @@ sword_art_2_sprites = [adventurer_attack_throwing_right_spr,adventurer_attack_th
 idle_vtk_spr   = [adventurer_idle_right_1_spr,   adventurer_idle_backward_1_spr,
 			  adventurer_idle_left_1_spr,    adventurer_idle_forward_1_spr
 			 ];
-			 
-			 
-//sa2 btn on and var			 
-sa2_on_btn = ord("2"); 
+
+
+//sa2 btn on and var
+sa2_on_btn = ord("2");
 vtk_on = false;
 vtk_wait_till_on = false;
 
@@ -277,7 +277,7 @@ spawn_spot_for_all_dir = -12;
 up_down_dir = 40;
 
 // same length both sides a little more since in testing it felt shorter than up down.
-right_left_dir = 45; 
+right_left_dir = 45;
 
 
 attack_peak_x =         [  right_left_dir,   attack_dir_diagonals, 0 , -attack_dir_diagonals,   -right_left_dir,-attack_dir_diagonals ,  0, attack_dir_diagonals];

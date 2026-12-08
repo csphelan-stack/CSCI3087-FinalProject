@@ -84,8 +84,8 @@ global.wave_current = 0;
 // stays hidden and locked until Step sets this to true after the last wave.
 // (if this room was beaten before and remember_when_beaten is true, Step sets it back to true on its first frame)
 global.waves_complete = false;
-    
-	
+
+
 // Time between individual enemy spawns
 spawn_delay = 120;
 

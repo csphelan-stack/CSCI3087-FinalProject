@@ -1,16 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"obj_upgrade_npc",
+  "%Name":"healing_fountain_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_upgrade_npc",
+  "name":"healing_fountain_obj",
   "overriddenProperties":[],
   "parent":{
-    "name":"npcs",
-    "path":"folders/npcs.yy",
+    "name":"Main_character",
+    "path":"folders/Main_character.yy",
   },
   "parentObjectId":{
     "name":"wall_obj",
@@ -33,7 +34,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"blood_fountain_small_spr",
+    "path":"sprites/blood_fountain_small_spr/blood_fountain_small_spr.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

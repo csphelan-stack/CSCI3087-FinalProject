@@ -34,9 +34,9 @@ if (!wave_active && current_wave < array_length(wave_data)){
         //reset number spawned
         spawned_this_wave = 0;
 
-		// Reset enemy spawn timer
-		spawn_timer = 0;
-		
+        // Reset enemy spawn timer
+        spawn_timer = 0;
+
         //clear previous wave's queue
         wave_queue = [];
 

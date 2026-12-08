@@ -2,7 +2,7 @@ state = 0;          // 0 short wait, 1 pan to NPC, 2 talking, 3 pan back, 4 done
 timer = 30;         // frames to wait so the normal camera has set itself up
 pan_speed = 0.06;   // higher = faster pan
 cam = view_camera[0];
-npc = instance_find(obj_interior_npc, 0);
+npc = instance_find(interior_npc_obj, 0);
 hold_x = 0;
 hold_y = 0;
 
@@ -11,11 +11,11 @@ get_cam_target = function(_inst) {
     var _vw = camera_get_view_width(cam);
     var _vh = camera_get_view_height(cam);
    var _cx = _inst.x;
-	var _cy = _inst.y;
-	if (_inst.sprite_index != -1) {
-		_cx += _inst.sprite_width / 2 - sprite_get_xoffset(_inst.sprite_index) * _inst.image_xscale;
-		_cy += _inst.sprite_height / 2 - sprite_get_yoffset(_inst.sprite_index) * _inst.image_yscale;
-		
+    var _cy = _inst.y;
+    if (_inst.sprite_index != -1) {
+        _cx += _inst.sprite_width / 2 - sprite_get_xoffset(_inst.sprite_index) * _inst.image_xscale;
+        _cy += _inst.sprite_height / 2 - sprite_get_yoffset(_inst.sprite_index) * _inst.image_yscale;
+
 }
 // manual offsets for panning camera
 _cx += 0;    // positive = camera looks further right
@@ -26,7 +26,7 @@ _cy += 0;    // positive = camera looks further down
     };
 }
 
-// manual override 
+// manual override
 depth = -10000;   // runs its End Step after other objects, so it wins over the follow code
 cur_x = 0;        // the cutscene's own camera position
 cur_y = 0;

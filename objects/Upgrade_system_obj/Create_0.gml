@@ -60,14 +60,14 @@ card_number = min(card_number, array_length(shuffled_upgrades));   //can't show 
 if(global.upgrade_deals == special_round){
 picks_per_event = 1;
 picks_left = min(picks_per_event, special_card_number);   //can't take more cards than were dealt
-cards_left = special_card_number;  
+cards_left = special_card_number;
 }
 else{
 picks_per_event = 3;   // normal deals: take 3 cards
 picks_left = min(picks_per_event, card_number);   //can't take more cards than were dealt
 cards_left = card_number;   // cards still on the table
 }
-                       //cards still on the table
+					   //cards still on the table
 
 
 //the event goes "choose" -> "confirm" -> "burn" (or "back" to "choose" if you say No)
@@ -114,7 +114,7 @@ if(global.upgrade_deals == special_round){
 	_c.home_w = card_width;
 	_c.home_h = card_height;
 }
-	
+
 }	//if not special then deal as normal
 else{
 

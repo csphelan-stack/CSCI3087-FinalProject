@@ -83,6 +83,6 @@ function enemy_apply_movement(){
         y = _next_y;
     }
 
-	
+
 }
 

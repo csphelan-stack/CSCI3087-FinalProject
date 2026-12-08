@@ -66,10 +66,6 @@ switch (state) {
             hold_y = _t.y;
             state = 2;
 
-            // TEMP DEBUG: Check NPC sprite and portrait information.
-            show_debug_message(npc.portrait_crop);
-            show_debug_message(sprite_get_name(npc.sprite_index));
-
             // Start dialogue and pass the NPC's name, lines, sprite,
             // completion callback, and portrait crop.
             Dialogue_Obj.start_dialogue(

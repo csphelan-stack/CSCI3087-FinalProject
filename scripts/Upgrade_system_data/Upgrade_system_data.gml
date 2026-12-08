@@ -182,14 +182,14 @@ function Upgrade_system_data(){
 			effects: [   // what picking it changes, one {stat, op, value} per line
 			{ stat: "house_of_cards_unlock",     op: "set"   , value: true },   // house_of_cards_unlock = true
 
-			
+
 			],
 			spriteF: card_deco_building_spr,   // the card's front picture
 			indexF: 12,   // (which frame of it)
 			spriteB: card_deco_back_spr,   // the card's back picture
 			indexB: 9,   // (which frame of it)
 			upgrades_possible : 1   // how many times it can be picked
-			
+
 
 		}
 
@@ -231,8 +231,8 @@ function Upgrade_system_data(){
 			// what picking this card changes:
 			{ stat: "flood_formation_unlock",     op: "set"   , value: true },   // flood_formation_unlock = true
 
-			
-			
+
+
 			],
 			spriteF: card_nautical_anchor_spr,   // the card's front picture
 			indexF: 11,   // (which frame of it)
@@ -258,7 +258,7 @@ function Upgrade_system_data(){
 			desc: $"Usually spinning in a circle extremely fast makes one sick and with the addition of a sword things get hairy, but this special ability allows one to spin with all the grace of a trained proffessional: ability allows a user to spin attack for a certain amount of time with the added effect of pulling enemies closer",   // the text shown when the card is hovered
 			effects: [   // what picking it changes, one {stat, op, value} per line
 				{ stat: "special_equipped", op: "set"   ,     value: SpecialState.TSUNAMI},   // special_equipped = SpecialState.TSUNAMI
-			
+
 				//{ stat: ,op:"set"  value: true},
 			],
 			spriteF: card_nautical_joker_spr,   // the card's front picture
@@ -291,7 +291,7 @@ function Upgrade_system_data(){
 			upgrades_possible : 1   // how many times it can be picked
 
 		}
- ,
+	,
 					// The Butterfly Effect: special_attack_butterfly_unlock = true (the player has no variable called this, so applyUpgrade skips it); special_equipped = SpecialState.BUTTERFLY. can be picked 1 time. a SPECIAL: only dealt in the specials round (deal 3)
 					Special_attack_butterfly:   // this card's name in global.Character_Upgrades
 		{
@@ -396,7 +396,7 @@ function applyUpgrade(_upg){
 //basically copied the original check upgrades but changed it to only use the 3 special upgrades.
 // this function will be called one time and we can only pick one special.
 function upgradeCheckSpecials(){
-	
+
 var _available = [];   // the special cards that can still be picked
 	var _keys = struct_get_names(global.Character_Upgrades); // to get all current names from data set 0 restrictions
 

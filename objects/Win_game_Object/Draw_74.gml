@@ -59,10 +59,10 @@ if (text_shown) {
     draw_primitive_end();
 
     // Display the main victory message using aqua text, centered at the specified position.
-    draw_menu_text(400, 300, "DUNGEON CONQUERED!!!!!!!", c_aqua, size, fa_center);
+    draw_menu_text(400, 300, "DUNGEON CONQUERED!!!!!!!", c_orange, size, fa_center);
 
     // Display the restart instructions beneath the victory message.
-    draw_menu_text(400, 400, "R to Restart", c_aqua, size, fa_center);
+    draw_menu_text(400, 400, "R to Restart", c_orange, size, fa_center);
 }
 
 draw_set_colour(c_white);
