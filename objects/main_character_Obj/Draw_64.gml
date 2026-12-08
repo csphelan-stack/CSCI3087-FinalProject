@@ -1,7 +1,7 @@
 /// @desc - Health orb + cooldown orbs + HUD
 
-//variable takes off gui hud if inside
-if(global.safeInside == false){
+//variable takes off gui hud if inside (and during the end cutscene, see Win_game_Object)
+if(global.safeInside == false && !(variable_global_exists("end_cutscene_on") && global.end_cutscene_on)){
 
 // Butterfly Effect: the glow and butterflies round the edges of the screen (drawn first, so the HUD sits on top)
 butterflyScreenDraw();

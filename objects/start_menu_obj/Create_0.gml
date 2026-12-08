@@ -1,5 +1,9 @@
 // cursor set for start menu
 
+// A new game starts from the main menu: forget which rooms' waves were beaten last time
+// (otherwise, after "R to Restart", beaten rooms open straight away and the last room jumps to the end cutscene)
+global.waves_beaten = {};
+
 window_set_cursor(cr_none);
 
 
