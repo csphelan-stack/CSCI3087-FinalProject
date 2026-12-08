@@ -1,5 +1,7 @@
 event_inherited();
 
+spawn_delay = 30;
+
 wave_name = "Boneies";
 
 wave_data = [
